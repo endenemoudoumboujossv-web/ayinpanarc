@@ -45,3 +45,31 @@ Documentation : docs/SPEC-V1.md.
 ### Limites V1
 
 Aucun modèle entraîné par AYINPANARC ; pas de recherche web ni de génération média ; connecteurs cloud écrits mais non testés ici ; console en français seulement ; pas encore de PostgreSQL/pgvector, FastAPI, React, n8n ni MCP.
+
+
+---
+
+## Suite V0.2 (v0.2.0) — 28 décembre 2026
+
+La V0.2 ajoute au noyau :
+
+- **AYIN SUITE** (`/suite`) : catalogue de référence des **45 applications et micro-SaaS** avec identifiant, type, état daté (27/12/2026) et lien public éventuel. Filtres par statut et recherche.
+- **AYIN SOCIAL** (onglet « Réseau Ayin » dans `/suite`) : micro-réseau local en SQLite — profils, publications (500 caractères), J'aime, abonnements, fil public ou personnel.
+- API : `/api/v1/suite`, `/api/v1/suite/:id`, `/api/v1/social/profiles`, `/api/v1/social/feed`, `/api/v1/social/posts`, `/api/v1/social/posts/:id/like`, `/api/v1/social/follows`.
+
+### Démarrer
+
+```bash
+npm start      # console : http://localhost:8787 — suite : http://localhost:8787/suite
+npm test       # 11 tests automatisés (8 noyau + 3 suite/réseau)
+```
+
+Documentation : docs/SPEC-V1.md, docs/SPEC-V2.md.
+
+### Ce que « intégré » veut dire
+
+Le réseau social tourne réellement dans le même serveur et la même base que le noyau. Les 45 applications sont **cataloguées** avec des liens externes : pas de fusion technique, pas de SSO, pas de facturation commune. La présence d'une URL ne prouve pas un service opérationnel.
+
+### Limites V0.2
+
+Pas d'authentification (démonstration locale à ne pas exposer sur Internet), pas de fédération, pas de messages privés, pas de suppression de publication, pas de modération. État des applications figé à l'inventaire du 27 décembre 2026.

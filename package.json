@@ -1,0 +1,13 @@
+{
+  "name": "ayinpanarc-core",
+  "version": "0.1.0",
+  "description": "AYINPANARC — noyau open source (MIT) : cerveau, memoire, agents, securite, journal de preuves et API.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.5.0" },
+  "scripts": {
+    "start": "node api/main.js",
+    "test": "node --test tests/*.test.js"
+  }
+}

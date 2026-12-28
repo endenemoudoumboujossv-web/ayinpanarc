@@ -1,0 +1,412 @@
+{
+  "source": "Inventaire-projets-2026-12-27.md (registre SETPROM 24/12/2026)",
+  "captured_at": "2026-12-27",
+  "note": "Catalogue de reference. La presence d'une URL ne prouve pas un backend operationnel.",
+  "apps": [
+    {
+      "id": "SET-005",
+      "name": "NEXUS CORE V1",
+      "type": "application",
+      "state": "Prototype en ligne — URL vérifiée le 20/12/2026",
+      "status": "prototype",
+      "url": "https://setprom-nexus-core.vercel.app",
+      "url_note": null
+    },
+    {
+      "id": "SET-018",
+      "name": "NEXUS COMMAND CENTER",
+      "type": "application",
+      "state": "Proposition — non construite",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-023",
+      "name": "Solu.IA",
+      "type": "application",
+      "state": "Prototype — statut à arbitrer, non déployé",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-026",
+      "name": "SCX Automation",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-027",
+      "name": "SCX Growth",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-028",
+      "name": "Financial Readiness Engine",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-033",
+      "name": "Les Délices 2 / KIKI",
+      "type": "application",
+      "state": "État contradictoire : Concept au portefeuille, Prototype au registre du 18/12",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-035",
+      "name": "PACK DEVIS EXPRESS",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-036",
+      "name": "Google Business Boost",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-037",
+      "name": "Content Factory",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-038",
+      "name": "WhatsApp Business Sales Kit",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-039",
+      "name": "ThermoScanAI",
+      "type": "application",
+      "state": "En ligne — version publique à corriger ; CRM enrichi prêt mais non publié",
+      "status": "en_ligne",
+      "url": "https://thermoscanai.netlify.app",
+      "url_note": null
+    },
+    {
+      "id": "SET-040",
+      "name": "ThermoScanAI PRO BIM",
+      "type": "application",
+      "state": "En ligne — vérifié le 20/12/2026",
+      "status": "en_ligne",
+      "url": "https://thermoscanai-pro-bim.netlify.app",
+      "url_note": null
+    },
+    {
+      "id": "SET-041",
+      "name": "OpenBuilt AI",
+      "type": "application",
+      "state": "À récupérer — fichier ou accès non localisé",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-043",
+      "name": "Energy Lead IA",
+      "type": "application",
+      "state": "URL signalée inaccessible — HTTP 404 le 24/12",
+      "status": "hors_service",
+      "url": "https://energylead-mgwskgjl.manus.space",
+      "url_note": "URL signalee 404 le 24/12/2026"
+    },
+    {
+      "id": "SET-055",
+      "name": "NEXUS Skills",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-056",
+      "name": "Kids Connect",
+      "type": "application",
+      "state": "Prototype — non localisé dans les archives consultées",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-057",
+      "name": "Daily Companion Kids",
+      "type": "application",
+      "state": "Prévisualisation en ligne — non auditée",
+      "status": "en_ligne",
+      "url": "https://daily-companion-kids.preview.emergentagent.com/",
+      "url_note": null
+    },
+    {
+      "id": "SET-058",
+      "name": "MathLab Studio Pro",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-061",
+      "name": "AintBank AI",
+      "type": "application",
+      "state": "Prototype — tableau de bord, pas une banque",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-062",
+      "name": "LEX GLOBAL AI",
+      "type": "application",
+      "state": "Prototype public en ligne — vérifié le 24/12/2026",
+      "status": "prototype",
+      "url": "https://endenemoudoumboujossv-web.github.io/lex-global-ai/",
+      "url_note": null
+    },
+    {
+      "id": "SET-063",
+      "name": "JOSS GIFT OS",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-064",
+      "name": "MediGrid",
+      "type": "application",
+      "state": "Prototype — sources récupérées, non déployé",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-065",
+      "name": "CommodAI",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-066",
+      "name": "EventSwarmAI",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-067",
+      "name": "MOBI-SAFE",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-068",
+      "name": "MOBI-FLY",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-069",
+      "name": "BorderProof",
+      "type": "application",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-070",
+      "name": "DUÁLÁ AI",
+      "type": "application",
+      "state": "État à rapprocher : Concept sous DUÁLÁ AI, Prototype DOTALA IA au registre du 18/12",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-077",
+      "name": "Plateforme IA / capteurs / batteries",
+      "type": "autre (plateforme technologique)",
+      "state": "Concept — non construit",
+      "status": "concept",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-078",
+      "name": "NeoVision AI",
+      "type": "application",
+      "state": "En ligne — vérifié le 20/12/2026 (version Next.js d’un autre assistant) ; versions Twin v1 et v2 prêtes, non déployées",
+      "status": "en_ligne",
+      "url": "https://neovision-ai.vercel.app",
+      "url_note": null
+    },
+    {
+      "id": "SET-089",
+      "name": "SPORTRAIN ARGO AI",
+      "type": "application",
+      "state": "En ligne — offres affichées, aucun paiement valide",
+      "status": "en_ligne",
+      "url": "https://sportrain-argo-ai.netlify.app",
+      "url_note": null
+    },
+    {
+      "id": "SET-097",
+      "name": "ARGO Jobs",
+      "type": "application",
+      "state": "Prototype — non localisé dans les archives consultées",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-098",
+      "name": "ARGO Focus",
+      "type": "application",
+      "state": "Prototype — non localisé dans les archives consultées",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "SET-099",
+      "name": "ARGO Command",
+      "type": "application",
+      "state": "Prototype — non localisé dans les archives consultées",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "ARC-H01",
+      "name": "Mado (ex-Yana) — assistante holographique",
+      "type": "application",
+      "state": "Prototype local + version GitHub Pages MADO",
+      "status": "prototype",
+      "url": "https://endenemoudoumboujossv-web.github.io/mado-hologramme/",
+      "url_note": null
+    },
+    {
+      "id": "ARC-H02",
+      "name": "PLAN STUDIO",
+      "type": "application",
+      "state": "Prototype local v2 — testé, non déployé",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "ARC-H03",
+      "name": "AXON WORLD",
+      "type": "application (micro-SaaS)",
+      "state": "Prototype avancé, non déployé — fichier non retrouvé dans les archives accessibles",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "ARC-H04",
+      "name": "SETPROM STORE",
+      "type": "application (boutique)",
+      "state": "Prototype en fichier unique, non déployé — fichier non retrouvé dans les archives accessibles",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "ARC-H05",
+      "name": "CRM SETPROM",
+      "type": "application",
+      "state": "Prototype fonctionnel hors ligne, non déployé",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "ARC-H06",
+      "name": "Thermoscan Atlas",
+      "type": "application",
+      "state": "Prototype construit le 15–16/12, non déployé — fichier non retrouvé dans les archives accessibles",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "ARC-H07",
+      "name": "NEXUS Control — centre de contrôle",
+      "type": "application",
+      "state": "Prototype HTML testé, non déployé",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "ARC-H08",
+      "name": "NEXUS AI HUB",
+      "type": "application",
+      "state": "Prototype HTML autonome, non déployé",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "ARC-H09",
+      "name": "NEXUS SYMBIOSIS — orchestrateur multi-IA",
+      "type": "application",
+      "state": "Prototype non déployé — fichier non retrouvé dans les archives accessibles",
+      "status": "prototype",
+      "url": null,
+      "url_note": null
+    },
+    {
+      "id": "ADD-001",
+      "name": "SPORTRAIN ARGO",
+      "type": "site web",
+      "state": "En ligne — vérifié le 24/12/2026",
+      "status": "en_ligne",
+      "url": "https://sportrain-argo.netlify.app",
+      "url_note": null
+    }
+  ]
+}

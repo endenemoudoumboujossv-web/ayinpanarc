@@ -21,3 +21,27 @@ IA libre, multilingue, qui agit : un chat et un agent à étapes, dans une seule
 
 ## Licence
 MIT — voir LICENSE.
+
+---
+
+## Noyau V1 (v0.1.0) — 28 décembre 2026
+
+Le `index.html` ci-dessus reste l'application autonome 20 langues. S'y ajoute un noyau logiciel testé, sans aucune dépendance npm (Node 22.5 ou plus) :
+
+- cerveau, mémoire SQLite, planificateur d'agent, orchestrateur avec autorisation humaine par étape sensible ;
+- routeur de modèles : OpenAI, Claude, Gemini, Mistral, DeepSeek, Ollama — repli sur le mode local si aucune clé ;
+- journal de preuves chaîné SHA-256, vérifiable ;
+- API HTTP + console web (discussion, missions, modules, journal).
+
+### Démarrer
+
+```bash
+npm start      # http://localhost:8787
+npm test       # 8 tests automatisés
+```
+
+Documentation : docs/SPEC-V1.md.
+
+### Limites V1
+
+Aucun modèle entraîné par AYINPANARC ; pas de recherche web ni de génération média ; connecteurs cloud écrits mais non testés ici ; console en français seulement ; pas encore de PostgreSQL/pgvector, FastAPI, React, n8n ni MCP.

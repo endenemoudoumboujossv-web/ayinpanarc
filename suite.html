@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYINPANARC — Suite & Réseau</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b1020; --card:#141b33; --line:#26304f; --txt:#e8ecf8; --muted:#95a0c2; --acc:#6c8cff; --ok:#3ddc97; --warn:#ffb454; --bad:#ff6b6b; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:18px 20px 10px; border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:20px; letter-spacing:.5px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; border:1px solid var(--line); }
+  .ok{color:var(--ok);border-color:var(--ok)} .warn{color:var(--warn);border-color:var(--warn)} .bad{color:var(--bad);border-color:var(--bad)}
+  nav { display:flex; gap:8px; padding:12px 20px; flex-wrap:wrap; align-items:center; }
+  nav button, nav a.back { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 14px; cursor:pointer; text-decoration:none; font:inherit; }
+  nav button.on { border-color:var(--acc); color:#fff; background:#1c2750; }
+  nav a.back { margin-left:auto; }
+  main { max-width:900px; margin:0 auto; padding:0 16px 40px; }
+  section { display:none; } section.on { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:10px 0; }
+  textarea, input[type=text] { width:100%; background:#0e1530; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; resize:vertical; }
+  button.act { background:var(--acc); color:#061030; border:0; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; margin-top:8px; }
+  button.act.ghost { background:transparent; color:var(--txt); border:1px solid var(--line); font-weight:500; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .muted { color:var(--muted); font-size:13px; }
+  .err { color:var(--bad); font-size:13px; margin-top:6px; }
+  .msg { white-space:pre-wrap; margin-top:4px; }
+  .who { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .post { padding:10px 0; border-top:1px dashed var(--line); } .post:first-child { border-top:0; }
+  .step { display:flex; justify-content:space-between; gap:10px; align-items:center; padding:8px 0; border-top:1px dashed var(--line); } .step:first-child { border-top:0; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .chip { background:transparent; color:var(--txt); border:1px solid var(--line); border-radius:99px; padding:5px 12px; cursor:pointer; font:inherit; font-size:13px; }
+  .chip.on { border-color:var(--acc); background:#1c2750; color:#fff; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:flex-end; }
+  .row > input { flex:1 1 160px; width:auto; }
+  .row > button { margin-top:0; }
+  a.btn { display:inline-block; background:var(--acc); color:#061030; border-radius:8px; padding:6px 12px; font-weight:600; text-decoration:none; font-size:13px; }
+  .url { word-break:break-all; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AYINPANARC <span class="badge" id="ver">Suite V0.2</span></h1>
+  <div class="sub">Tous les projets au même endroit — et un réseau intégré. Version statique : tout fonctionne dans votre navigateur. <span class="badge" id="etat">démo statique</span></div>
+</header>
+<nav id="tabs">
+  <button data-t="suite" class="on">Suite (45)</button>
+  <button data-t="social">Réseau Ayin</button>
+  <a href="index.html" class="back">← Accueil</a>
+</nav>
+<main>
+  <section id="suite" class="on">
+    <div class="card" id="stats">Chargement…</div>
+    <div class="card">
+      <input type="text" id="q" placeholder="Rechercher : nom, identifiant, état…" autocomplete="off">
+      <div class="filters" id="filters">
+        <button class="chip on" data-s="" type="button">Tous</button>
+        <button class="chip" data-s="en_ligne" type="button">En ligne</button>
+        <button class="chip" data-s="prototype" type="button">Prototypes</button>
+        <button class="chip" data-s="concept" type="button">Concepts</button>
+        <button class="chip" data-s="hors_service" type="button">Hors service</button>
+      </div>
+    </div>
+    <div id="catalog"></div>
+  </section>
+
+  <section id="social">
+    <div class="card">
+      <b>Mon profil</b>
+      <div id="meInfo" class="muted">Chargement…</div>
+      <div id="socialMsg" class="err"></div>
+      <form id="profileForm" class="row" style="margin-top:8px">
+        <input type="text" id="pHandle" placeholder="identifiant (ex. david)" maxlength="24" autocomplete="off">
+        <input type="text" id="pName" placeholder="Nom affiché" maxlength="60" autocomplete="off">
+        <button class="act" type="submit">Créer mon profil</button>
+      </form>
+    </div>
+    <div class="card">
+      <b>Publier</b>
+      <form id="postForm">
+        <textarea id="postBody" rows="2" maxlength="500" placeholder="Quoi de neuf ?" disabled></textarea>
+        <button class="act" type="submit" id="postBtn" disabled>Publier</button>
+      </form>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <b>Fil</b>
+        <label class="muted"><input type="checkbox" id="onlyFollowed"> Mon fil (mes publications et abonnements)</label>
+      </div>
+      <div id="feed">Chargement…</div>
+    </div>
+    <div class="card">
+      <b>Profils</b>
+      <div id="profiles">Chargement…</div>
+    </div>
+    <div class="card muted">Démo statique : profils, publications, likes et abonnements restent dans ce navigateur (aucun serveur, aucun envoi). Démo sans mot de passe ni vérification d’identité.</div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const CATALOG = {"source":"Inventaire-projets-2026-12-27.md (registre SETPROM 24/12/2026)","captured_at":"2026-12-27","note":"Catalogue de reference. La presence d'une URL ne prouve pas un backend operationnel.","apps":[{"id":"SET-005","name":"NEXUS CORE V1","type":"application","state":"Prototype en ligne — URL vérifiée le 20/12/2026","status":"prototype","url":"https://setprom-nexus-core.vercel.app","url_note":null},{"id":"SET-018","name":"NEXUS COMMAND CENTER","type":"application","state":"Proposition — non construite","status":"concept","url":null,"url_note":null},{"id":"SET-023","name":"Solu.IA","type":"application","state":"Prototype — statut à arbitrer, non déployé","status":"prototype","url":null,"url_note":null},{"id":"SET-026","name":"SCX Automation","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-027","name":"SCX Growth","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-028","name":"Financial Readiness Engine","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-033","name":"Les Délices 2 / KIKI","type":"application","state":"État contradictoire : Concept au portefeuille, Prototype au registre du 18/12","status":"prototype","url":null,"url_note":null},{"id":"SET-035","name":"PACK DEVIS EXPRESS","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-036","name":"Google Business Boost","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-037","name":"Content Factory","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-038","name":"WhatsApp Business Sales Kit","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-039","name":"ThermoScanAI","type":"application","state":"En ligne — version publique à corriger ; CRM enrichi prêt mais non publié","status":"en_ligne","url":"https://thermoscanai.netlify.app","url_note":null},{"id":"SET-040","name":"ThermoScanAI PRO BIM","type":"application","state":"En ligne — vérifié le 20/12/2026","status":"en_ligne","url":"https://thermoscanai-pro-bim.netlify.app","url_note":null},{"id":"SET-041","name":"OpenBuilt AI","type":"application","state":"À récupérer — fichier ou accès non localisé","status":"concept","url":null,"url_note":null},{"id":"SET-043","name":"Energy Lead IA","type":"application","state":"URL signalée inaccessible — HTTP 404 le 24/12","status":"hors_service","url":"https://energylead-mgwskgjl.manus.space","url_note":"URL signalee 404 le 24/12/2026"},{"id":"SET-055","name":"NEXUS Skills","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-056","name":"Kids Connect","type":"application","state":"Prototype — non localisé dans les archives consultées","status":"prototype","url":null,"url_note":null},{"id":"SET-057","name":"Daily Companion Kids","type":"application","state":"Prévisualisation en ligne — non auditée","status":"en_ligne","url":"https://daily-companion-kids.preview.emergentagent.com/","url_note":null},{"id":"SET-058","name":"MathLab Studio Pro","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-061","name":"AintBank AI","type":"application","state":"Prototype — tableau de bord, pas une banque","status":"prototype","url":null,"url_note":null},{"id":"SET-062","name":"LEX GLOBAL AI","type":"application","state":"Prototype public en ligne — vérifié le 24/12/2026","status":"prototype","url":"https://endenemoudoumboujossv-web.github.io/lex-global-ai/","url_note":null},{"id":"SET-063","name":"JOSS GIFT OS","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-064","name":"MediGrid","type":"application","state":"Prototype — sources récupérées, non déployé","status":"prototype","url":null,"url_note":null},{"id":"SET-065","name":"CommodAI","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-066","name":"EventSwarmAI","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-067","name":"MOBI-SAFE","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-068","name":"MOBI-FLY","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-069","name":"BorderProof","type":"application","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-070","name":"DUÁLÁ AI","type":"application","state":"État à rapprocher : Concept sous DUÁLÁ AI, Prototype DOTALA IA au registre du 18/12","status":"prototype","url":null,"url_note":null},{"id":"SET-077","name":"Plateforme IA / capteurs / batteries","type":"autre (plateforme technologique)","state":"Concept — non construit","status":"concept","url":null,"url_note":null},{"id":"SET-078","name":"NeoVision AI","type":"application","state":"En ligne — vérifié le 20/12/2026 (version Next.js d’un autre assistant) ; versions Twin v1 et v2 prêtes, non déployées","status":"en_ligne","url":"https://neovision-ai.vercel.app","url_note":null},{"id":"SET-089","name":"SPORTRAIN ARGO AI","type":"application","state":"En ligne — offres affichées, aucun paiement valide","status":"en_ligne","url":"https://sportrain-argo-ai.netlify.app","url_note":null},{"id":"SET-097","name":"ARGO Jobs","type":"application","state":"Prototype — non localisé dans les archives consultées","status":"prototype","url":null,"url_note":null},{"id":"SET-098","name":"ARGO Focus","type":"application","state":"Prototype — non localisé dans les archives consultées","status":"prototype","url":null,"url_note":null},{"id":"SET-099","name":"ARGO Command","type":"application","state":"Prototype — non localisé dans les archives consultées","status":"prototype","url":null,"url_note":null},{"id":"ARC-H01","name":"Mado (ex-Yana) — assistante holographique","type":"application","state":"Prototype local + version GitHub Pages MADO","status":"prototype","url":"https://endenemoudoumboujossv-web.github.io/mado-hologramme/","url_note":null},{"id":"ARC-H02","name":"PLAN STUDIO","type":"application","state":"Prototype local v2 — testé, non déployé","status":"prototype","url":null,"url_note":null},{"id":"ARC-H03","name":"AXON WORLD","type":"application (micro-SaaS)","state":"Prototype avancé, non déployé — fichier non retrouvé dans les archives accessibles","status":"prototype","url":null,"url_note":null},{"id":"ARC-H04","name":"SETPROM STORE","type":"application (boutique)","state":"Prototype en fichier unique, non déployé — fichier non retrouvé dans les archives accessibles","status":"prototype","url":null,"url_note":null},{"id":"ARC-H05","name":"CRM SETPROM","type":"application","state":"Prototype fonctionnel hors ligne, non déployé","status":"prototype","url":null,"url_note":null},{"id":"ARC-H06","name":"Thermoscan Atlas","type":"application","state":"Prototype construit le 15–16/12, non déployé — fichier non retrouvé dans les archives accessibles","status":"prototype","url":null,"url_note":null},{"id":"ARC-H07","name":"NEXUS Control — centre de contrôle","type":"application","state":"Prototype HTML testé, non déployé","status":"prototype","url":null,"url_note":null},{"id":"ARC-H08","name":"NEXUS AI HUB","type":"application","state":"Prototype HTML autonome, non déployé","status":"prototype","url":null,"url_note":null},{"id":"ARC-H09","name":"NEXUS SYMBIOSIS — orchestrateur multi-IA","type":"application","state":"Prototype non déployé — fichier non retrouvé dans les archives accessibles","status":"prototype","url":null,"url_note":null},{"id":"ADD-001","name":"SPORTRAIN ARGO","type":"site web","state":"En ligne — vérifié le 24/12/2026","status":"en_ligne","url":"https://sportrain-argo.netlify.app","url_note":null}]};
+const STATUS_LABEL = { en_ligne:'En ligne', prototype:'Prototype', concept:'Concept', hors_service:'Hors service', autre:'Autre' };
+const STATUS_CLASS = { en_ligne:'ok', prototype:'warn', concept:'', hors_service:'bad', autre:'' };
+const fmt = (iso) => { try { return new Date(iso).toLocaleString('fr-FR', { dateStyle:'short', timeStyle:'short' }); } catch (e) { return iso; } };
+const norm = (s) => String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+let statusFilter = '';
+let me = localStorage.getItem('ayin_handle') || '';
+const msg = (t) => { $('#socialMsg').textContent = t || ''; };
+
+/* ---------- Suite : catalogue embarqué (lecture seule) ---------- */
+function suiteStats() {
+  const c = { total: CATALOG.apps.length, avec_lien: 0 };
+  ['en_ligne','prototype','concept','hors_service','autre'].forEach((k) => { c[k] = 0; });
+  CATALOG.apps.forEach((a) => { c[a.status] = (c[a.status] || 0) + 1; if (a.url) c.avec_lien += 1; });
+  return c;
+}
+function loadSuite() {
+  const d = suiteStats();
+  const keys = ['en_ligne','prototype','concept','hors_service'];
+  $('#stats').innerHTML = '<b>' + d.total + ' applications et micro-SaaS au catalogue</b>' +
+    '<div style="margin-top:6px">' + keys.map((k) => '<span class="badge ' + STATUS_CLASS[k] + '">' + d[k] + ' ' + STATUS_LABEL[k].toLowerCase() + '</span>').join(' ') + '</div>' +
+    '<div class="muted" style="margin-top:8px">' + d.avec_lien + ' avec un lien public. ' + esc(CATALOG.note) + ' Source : ' + esc(CATALOG.source) + ' (' + esc(CATALOG.captured_at) + ').</div>';
+  const q = norm($('#q').value.trim());
+  const apps = CATALOG.apps.filter((a) => (!statusFilter || a.status === statusFilter) && (!q || norm(a.name + ' ' + a.id + ' ' + a.state + ' ' + a.type).includes(q)));
+  if (!apps.length) { $('#catalog').innerHTML = '<div class="card muted">Aucun résultat.</div>'; return; }
+  $('#catalog').innerHTML = apps.map((a) =>
+    '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start"><div><b>' + esc(a.name) + '</b><div class="muted">' + esc(a.id) + ' · ' + esc(a.type) + '</div></div>' +
+    '<span class="badge ' + STATUS_CLASS[a.status] + '">' + STATUS_LABEL[a.status] + '</span></div>' +
+    '<div class="muted" style="margin-top:6px">' + esc(a.state) + '</div>' +
+    (a.url
+      ? '<div style="margin-top:8px"><a class="btn" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Ouvrir ↗</a> <span class="muted url">' + esc(a.url) + '</span>' + (a.url_note ? ' <span class="badge bad">' + esc(a.url_note) + '</span>' : '') + '</div>'
+      : '<div class="muted" style="margin-top:6px">Aucun lien public.</div>') +
+    '</div>').join('');
+}
+
+/* ---------- Réseau Ayin : stockage local au navigateur ---------- */
+const DB_KEY = 'ayin_social_static_v1';
+function seedDB() {
+  const now = new Date().toISOString();
+  return { profiles: [{ handle:'ayin', display_name:'AyinPanArc', created_at: now }], posts: [{ id:'p_ayin_1', handle:'ayin', body:'Bienvenue sur le réseau Ayin — démo locale. Créez votre profil, publiez, aimez et abonnez-vous : tout reste dans votre navigateur.', created_at: now }], likes: {}, follows: [] };
+}
+function loadDB() { try { const raw = localStorage.getItem(DB_KEY); if (raw) { const d = JSON.parse(raw); if (d && Array.isArray(d.profiles) && Array.isArray(d.posts)) return d; } } catch (e) {} return seedDB(); }
+function saveDB(db) { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { msg('Stockage local indisponible : ' + e.message); } }
+function findProfile(db, handle) { return db.profiles.find((p) => p.handle === handle) || null; }
+function pStats(db, handle) { return { posts: db.posts.filter((p) => p.handle === handle).length, followers: db.follows.filter((f) => f.followee === handle).length, following: db.follows.filter((f) => f.follower === handle).length }; }
+const likesOf = (db, id) => Array.isArray(db.likes[id]) ? db.likes[id] : [];
+const isFollowing = (db, a, b) => db.follows.some((f) => f.follower === a && f.followee === b);
+
+function renderMe(db) {
+  const p = me ? findProfile(db, me) : null;
+  if (!p) {
+    me = ''; localStorage.removeItem('ayin_handle');
+    $('#meInfo').textContent = 'Aucun profil actif sur cet appareil. Créez-en un ci-dessous (démo locale).';
+    $('#profileForm').hidden = false; $('#postBtn').disabled = true; $('#postBody').disabled = true;
+    return;
+  }
+  const s = pStats(db, p.handle);
+  $('#meInfo').innerHTML = 'Vous publiez en tant que <b>' + esc(p.display_name) + '</b> <span class="muted">@' + esc(p.handle) + ' · ' + s.posts + ' publication(s) · ' + s.followers + ' abonné(s) · ' + s.following + ' abonnement(s)</span> <button class="act ghost" id="logoutBtn" type="button">Changer de profil</button>';
+  $('#profileForm').hidden = true; $('#postBtn').disabled = false; $('#postBody').disabled = false;
+  const b = $('#logoutBtn');
+  if (b) b.addEventListener('click', () => { me = ''; localStorage.removeItem('ayin_handle'); msg(''); refreshSocial(); });
+}
+
+function loadFeed(db) {
+  const box = $('#feed');
+  let posts = db.posts.slice().sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
+  if (me && $('#onlyFollowed').checked) posts = posts.filter((p) => p.handle === me || isFollowing(db, me, p.handle));
+  if (!posts.length) {
+    box.innerHTML = '<div class="muted">Aucune publication' + (me && $('#onlyFollowed').checked ? ' dans votre fil. Abonnez-vous à des profils ci-dessous ou décochez « Mon fil ».' : '. Soyez le premier à publier.') + '</div>';
+    return;
+  }
+  box.innerHTML = posts.map((p) => {
+    const prof = findProfile(db, p.handle);
+    const name = prof ? prof.display_name : p.handle;
+    const n = likesOf(db, p.id).length;
+    const liked = me && likesOf(db, p.id).includes(me);
+    return '<div class="post"><div class="who"><b>' + esc(name) + '</b> @' + esc(p.handle) + ' · ' + esc(fmt(p.created_at)) + '</div>' +
+      '<div class="msg">' + esc(p.body) + '</div>' +
+      '<div><button class="act ghost likeBtn" data-id="' + esc(p.id) + '" type="button"' + (!me ? ' disabled' : '') + '>' + (liked ? '♥ ' : '♡ ') + n + '</button></div></div>';
+  }).join('');
+  box.querySelectorAll('.likeBtn').forEach((b) => b.addEventListener('click', () => like(b.dataset.id)));
+}
+
+function loadProfiles(db) {
+  const box = $('#profiles');
+  if (!db.profiles.length) { box.innerHTML = '<div class="muted">Aucun profil pour le moment.</div>'; return; }
+  box.innerHTML = db.profiles.map((p) => {
+    const s = pStats(db, p.handle);
+    const already = me && isFollowing(db, me, p.handle);
+    return '<div class="step"><div><b>' + esc(p.display_name) + '</b> <span class="muted">@' + esc(p.handle) + '</span><div class="muted">' + s.posts + ' publication(s) · ' + s.followers + ' abonné(s)</div></div>' +
+      (me && me !== p.handle ? (already ? '<span class="badge ok">Abonné ✓</span>' : '<button class="act ghost followBtn" data-h="' + esc(p.handle) + '" type="button">S’abonner</button>') : '') + '</div>';
+  }).join('');
+  box.querySelectorAll('.followBtn').forEach((b) => b.addEventListener('click', () => follow(b.dataset.h)));
+}
+
+function refreshSocial() {
+  const db = loadDB();
+  renderMe(db);
+  loadFeed(db);
+  loadProfiles(db);
+}
+
+function like(id) {
+  msg(''); const db = loadDB();
+  if (!me) { msg('Créez d’abord votre profil pour aimer une publication.'); return; }
+  const arr = likesOf(db, id).slice();
+  const i = arr.indexOf(me);
+  if (i >= 0) arr.splice(i, 1); else arr.push(me);
+  db.likes[id] = arr; saveDB(db); loadFeed(db);
+}
+function follow(handle) {
+  msg(''); const db = loadDB();
+  if (!me) { msg('Créez d’abord votre profil pour vous abonner.'); return; }
+  if (me === handle) return;
+  if (!isFollowing(db, me, handle)) { db.follows.push({ follower: me, followee: handle }); saveDB(db); msg('Vous êtes abonné à @' + handle + '. Cochez « Mon fil » pour voir ses publications.'); }
+  loadFeed(db); loadProfiles(db);
+}
+
+document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main section').forEach((s) => s.classList.toggle('on', s.id === b.dataset.t));
+  if (b.dataset.t === 'social') refreshSocial();
+}));
+document.querySelectorAll('#filters .chip').forEach((b) => b.addEventListener('click', () => {
+  statusFilter = b.dataset.s;
+  document.querySelectorAll('#filters .chip').forEach((x) => x.classList.toggle('on', x === b));
+  loadSuite();
+}));
+$('#q').addEventListener('input', loadSuite);
+$('#onlyFollowed').addEventListener('change', () => loadFeed(loadDB()));
+
+$('#profileForm').addEventListener('submit', (ev) => {
+  ev.preventDefault(); msg('');
+  const handle = $('#pHandle').value.trim().toLowerCase();
+  const name = $('#pName').value.trim();
+  if (!/^[a-z0-9_]{2,24}$/.test(handle)) { msg('Identifiant : 2 à 24 caractères, lettres minuscules, chiffres ou _ uniquement.'); return; }
+  if (!name || name.length > 60) { msg('Indiquez un nom affiché (60 caractères maximum).'); return; }
+  const db = loadDB();
+  if (findProfile(db, handle)) { msg('Cet identifiant existe déjà dans cette démo. Choisissez-en un autre.'); return; }
+  db.profiles.push({ handle, display_name: name, created_at: new Date().toISOString() });
+  saveDB(db); me = handle; localStorage.setItem('ayin_handle', me);
+  $('#pHandle').value = ''; $('#pName').value = '';
+  refreshSocial();
+});
+$('#postForm').addEventListener('submit', (ev) => {
+  ev.preventDefault(); msg('');
+  const body = $('#postBody').value.trim();
+  if (!body) { msg('Écrivez un message avant de publier.'); return; }
+  if (body.length > 500) { msg('Publication trop longue : 500 caractères maximum.'); return; }
+  const db = loadDB();
+  if (!me || !findProfile(db, me)) { msg('Créez d’abord votre profil.'); return; }
+  db.posts.push({ id: 'p_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), handle: me, body, created_at: new Date().toISOString() });
+  saveDB(db); $('#postBody').value = '';
+  refreshSocial();
+});
+
+loadSuite();
+refreshSocial();
+</script>
+</body>
+</html>

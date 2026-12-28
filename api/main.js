@@ -13,10 +13,13 @@ import { ApprovalGate } from '../security/approval.js';
 import { Orchestrator } from '../core/orchestrator.js';
 import { Brain } from '../core/brain.js';
 import { providerStats } from '../intelligence/learning.js';
+import { SuiteCatalog } from '../suite/service.js';
+import { Social } from '../social/service.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FRONTEND = path.join(__dirname, '..', 'frontend', 'index.html');
-export const VERSION = '0.1.0';
+const SUITE_FRONTEND = path.join(__dirname, '..', 'frontend', 'suite.html');
+export const VERSION = '0.2.0';
 
 // Etat honnete de chaque module : ce qui existe vraiment dans cette V1.
 export const MODULES = [
@@ -31,7 +34,9 @@ export const MODULES = [
   { id: 'education', name: 'AYIN EDUCATION', status: 'planifie', detail: 'Non commence.' },
   { id: 'business', name: 'AYIN BUSINESS', status: 'planifie', detail: 'Agent Business : plan seulement.' },
   { id: 'world', name: 'AYIN WORLD', status: 'planifie', detail: 'Interface V1 en francais ; application 20 langues separee (index.html).' },
-  { id: 'evolve', name: 'AYIN EVOLVE', status: 'partiel', detail: 'Statistiques descriptives du journal. Aucune modification automatique.' }
+  { id: 'evolve', name: 'AYIN EVOLVE', status: 'partiel', detail: 'Statistiques descriptives du journal. Aucune modification automatique.' },
+  { id: 'suite', name: 'AYIN SUITE', status: 'v1', detail: 'Catalogue des 45 applications et micro-SaaS du registre (etat au 27/12/2026). Liens externes : aucune fusion technique.' },
+  { id: 'social', name: 'AYIN SOCIAL', status: 'v1', detail: "Micro-reseau local : profils, publications, abonnements, mentions j'aime. SQLite, sans federation ni messages prives." }
 ];
 
 class HttpError extends Error { constructor(status, code, message) { super(message); this.status = status; this.code = code; } }
@@ -65,6 +70,8 @@ export function createApp(options = {}) {
   const approvals = new ApprovalGate({ audit });
   const orchestrator = new Orchestrator({ db, tools, policy, approvals, audit });
   const brain = new Brain({ memory, router, audit });
+  const suite = new SuiteCatalog();
+  const social = new Social(db);
 
   const server = http.createServer(async (req, res) => {
     try {
@@ -74,6 +81,11 @@ export function createApp(options = {}) {
 
       if (method === 'GET' && (p === '/' || p === '/index.html')) {
         const html = fs.readFileSync(FRONTEND, 'utf8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(html), 'Cache-Control': 'no-store' });
+        return res.end(html);
+      }
+      if (method === 'GET' && (p === '/suite' || p === '/suite.html')) {
+        const html = fs.readFileSync(SUITE_FRONTEND, 'utf8');
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(html), 'Cache-Control': 'no-store' });
         return res.end(html);
       }
@@ -113,6 +125,25 @@ export function createApp(options = {}) {
       m = p.match(/^\/api\/v1\/missions\/([^/]+)$/);
       if (method === 'GET' && m) return sendJSON(res, 200, { ok: true, data: orchestrator.getMission(decodeURIComponent(m[1])) });
 
+      if (method === 'GET' && p === '/api/v1/suite') return sendJSON(res, 200, { ok: true, data: { ...suite.stats(), apps: suite.list({ status: url.searchParams.get('status'), q: url.searchParams.get('q') }) } });
+      m = p.match(/^\/api\/v1\/suite\/([^/]+)$/);
+      if (method === 'GET' && m) {
+        const app = suite.get(decodeURIComponent(m[1]));
+        if (!app) return sendJSON(res, 404, { ok: false, error: { code: 'APP_NOT_FOUND', message: 'Application inconnue : ' + decodeURIComponent(m[1]) } });
+        return sendJSON(res, 200, { ok: true, data: app });
+      }
+
+      if (method === 'GET' && p === '/api/v1/social/profiles') return sendJSON(res, 200, { ok: true, data: social.listProfiles(url.searchParams.get('limit')) });
+      if (method === 'POST' && p === '/api/v1/social/profiles') { const body = await readBody(req); return sendJSON(res, 201, { ok: true, data: social.createProfile(body.handle, body.displayName) }); }
+      m = p.match(/^\/api\/v1\/social\/profiles\/([^/]+)$/);
+      if (method === 'GET' && m) return sendJSON(res, 200, { ok: true, data: social.profile(decodeURIComponent(m[1])) });
+
+      if (method === 'GET' && p === '/api/v1/social/feed') return sendJSON(res, 200, { ok: true, data: social.feed({ handle: url.searchParams.get('handle'), limit: url.searchParams.get('limit') }) });
+      if (method === 'POST' && p === '/api/v1/social/posts') { const body = await readBody(req); return sendJSON(res, 201, { ok: true, data: social.createPost(body.handle, body.body) }); }
+      m = p.match(/^\/api\/v1\/social\/posts\/([^/]+)\/like$/);
+      if (method === 'POST' && m) { const body = await readBody(req); return sendJSON(res, 200, { ok: true, data: social.like(decodeURIComponent(m[1]), body.handle) }); }
+      if (method === 'POST' && p === '/api/v1/social/follows') { const body = await readBody(req); return sendJSON(res, 201, { ok: true, data: social.follow(body.follower, body.followee) }); }
+
       if (method === 'GET' && p === '/api/v1/audit') return sendJSON(res, 200, { ok: true, data: { entries: audit.list(url.searchParams.get('limit') || 50), chain: audit.verify() } });
       if (method === 'GET' && p === '/api/v1/stats') return sendJSON(res, 200, { ok: true, data: providerStats(audit) });
 
@@ -126,7 +157,7 @@ export function createApp(options = {}) {
     }
   });
 
-  return { server, db, services: { audit, memory, router, tools, policy, approvals, orchestrator, brain, workspace }, close() { try { db.close(); } catch { /* ignore */ } } };
+  return { server, db, services: { audit, memory, router, tools, policy, approvals, orchestrator, brain, suite, social, workspace }, close() { try { db.close(); } catch { /* ignore */ } } };
 }
 
 const isEntry = process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href;

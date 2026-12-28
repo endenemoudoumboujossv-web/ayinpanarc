@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08101d">
+<title>MADO V2 — assistante animée & call center IA</title>
+<style>
+:root{--bg:#070d18;--bg2:#0c1728;--card:#101d32;--line:#243855;--txt:#eef5ff;--dim:#91a4bd;--gold:#e6b75c;--gold2:#ffd88a;--cyan:#5bd6ff;--ok:#4de0a7;--warn:#ffb85c;--bad:#ff6b7a}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:radial-gradient(circle at 50% -10%,#17345b 0,#0a1527 40%,var(--bg) 75%);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:rgba(7,13,24,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:10px 12px 8px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-weight:900;letter-spacing:.18em;color:var(--gold);font-size:21px}.brand small{display:block;letter-spacing:0;font-size:10px;font-weight:600;color:var(--dim);margin-top:2px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok);margin-right:5px}.pill{font-size:11px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:4px 8px;white-space:nowrap}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid var(--line);background:rgba(8,15,27,.75)}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#0b1728;color:var(--dim);border-radius:999px;padding:8px 13px;font-weight:700;font-size:13px}nav.tabs button.on{background:var(--gold);border-color:var(--gold);color:#1d1504}
+main{padding:10px 10px 80px;max-width:1100px;margin:auto}.tab{display:none}.tab.on{display:block}
+.hero{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:820px){.hero{grid-template-columns:minmax(300px,420px) 1fr;align-items:stretch}.stage{min-height:560px!important}}
+.stage{position:relative;min-height:510px;border-radius:24px;border:1px solid #23446c;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#12365d 0,#0a1b31 45%,#050b15 100%);box-shadow:0 0 50px rgba(62,166,255,.14) inset}
+.stage:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 0,rgba(92,205,255,.05) 50%,transparent 100%);background-size:100% 8px;pointer-events:none;opacity:.35;mix-blend-mode:screen}
+.stage .halo{position:absolute;left:50%;top:44%;width:300px;height:360px;transform:translate(-50%,-50%);background:radial-gradient(ellipse,rgba(93,202,255,.22) 0,rgba(93,202,255,.05) 45%,transparent 70%);filter:blur(7px)}
+.stage .ring{position:absolute;left:50%;bottom:26px;width:250px;height:58px;border:2px solid rgba(102,215,255,.55);border-radius:50%;transform:translateX(-50%);box-shadow:0 0 26px rgba(102,215,255,.5),0 0 3px rgba(255,255,255,.5) inset}
+.stage .ring.r2{width:190px;height:42px;bottom:34px;border-color:rgba(230,183,92,.5);box-shadow:0 0 24px rgba(230,183,92,.35);animation:sp 5s linear infinite}
+@keyframes sp{50%{filter:brightness(1.5)}}
+#avatar{position:absolute;left:50%;bottom:24px;width:min(94%,390px);transform:translateX(-50%);transform-origin:50% 100%;animation:float 4.8s ease-in-out infinite alternate;filter:drop-shadow(0 16px 22px rgba(0,0,0,.45))}
+#avatar svg{width:100%;height:auto;display:block;overflow:visible}
+@keyframes float{from{transform:translateX(-50%) translateY(4px) rotate(-.35deg)}to{transform:translateX(-50%) translateY(-9px) rotate(.45deg)}}
+#madoHead{transform-origin:160px 265px;animation:head 6.8s ease-in-out infinite alternate}
+@keyframes head{0%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(.4deg) translateY(-3px)}100%{transform:rotate(2.3deg) translateY(1px)}}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.8s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%,97%{transform:scaleY(.08)}}
+#mouth{transform-box:fill-box;transform-origin:center;transition:transform .12s}
+.stage.speaking #mouth{animation:talk .19s infinite alternate}
+@keyframes talk{from{transform:scaleY(.65) scaleX(.95)}to{transform:scaleY(2.15) scaleX(1.04)}}
+#armR{transform-origin:244px 392px}.stage.wave #armR{animation:wave .62s ease-in-out 4 alternate}
+@keyframes wave{from{transform:rotate(0deg)}to{transform:rotate(-48deg) translateY(-10px)}}
+#armL{transform-origin:78px 392px}.stage.point #armL{animation:point .6s ease-in-out 3 alternate}
+@keyframes point{to{transform:rotate(-22deg) translateY(-12px)}}
+.hud{position:absolute;left:12px;top:12px;z-index:2;font-size:11px;letter-spacing:.08em;color:#a9d9f7;text-transform:uppercase}.hud b{color:var(--gold);letter-spacing:.12em}
+.tagline{position:absolute;right:12px;top:12px;z-index:2;font-size:10px;color:#b9cbe0;border:1px solid #2a4568;border-radius:999px;padding:4px 8px;background:rgba(6,14,26,.55)}
+.visual-status{position:absolute;left:12px;bottom:12px;z-index:2;font-size:11px;color:#a9d9f7}
+.chat{background:rgba(13,26,45,.86);border:1px solid var(--line);border-radius:20px;padding:12px;display:flex;flex-direction:column;min-height:300px}.chat h2{margin:0 0 8px;font-size:16px}
+#chatlog{flex:1;min-height:200px;max-height:440px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:3px}
+.msg{max-width:92%;padding:9px 11px;border-radius:15px;font-size:14px;line-height:1.42;white-space:pre-wrap}.msg.bot{background:#172b46;border:1px solid #29466b;border-bottom-left-radius:4px;align-self:flex-start}.msg.user{background:rgba(230,183,92,.17);border:1px solid rgba(230,183,92,.4);border-bottom-right-radius:4px;align-self:flex-end}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.chips button{background:#10213a;border:1px solid #2d4c72;color:#b9d9f6;border-radius:999px;padding:6px 10px;font-size:12px}
+.chatbar{display:flex;gap:6px;margin-top:8px}.chatbar input{flex:1;min-width:0;border:1px solid var(--line);background:#081426;color:var(--txt);border-radius:12px;padding:10px}.chatbar button{border:0;border-radius:12px;background:var(--gold);color:#1e1606;font-weight:800;padding:0 13px}.chatbar .mic{background:#0d3454;color:#aee8ff;border:1px solid #2a6d96;font-size:18px;padding:0 12px}
+.muted{color:var(--dim);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}@media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
+.card{background:rgba(15,30,51,.9);border:1px solid var(--line);border-radius:16px;padding:13px;margin-bottom:10px}.card h3{margin:0 0 8px;font-size:16px}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.stat div{background:#0c1c31;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:12px;color:var(--dim)}.stat b{display:block;color:var(--gold);font-size:19px}
+.field{margin:7px 0}.field label{display:block;font-size:11px;color:var(--dim);margin-bottom:3px;text-transform:uppercase;letter-spacing:.06em}
+.field input,.field select,.field textarea{width:100%;background:#081426;border:1px solid #29415f;color:var(--txt);border-radius:10px;padding:9px}.field textarea{min-height:75px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:560px){.row{grid-template-columns:1fr}}
+.btn{border:1px solid var(--gold);border-radius:10px;background:var(--gold);color:#1d1504;font-weight:800;padding:9px 12px;font-size:13px;margin:4px 4px 2px 0}.btn.ghost{background:transparent;color:var(--gold2)}.btn.blue{background:#113a5b;border-color:#2d79a6;color:#b5ebff}.btn.red{background:transparent;border-color:#85515c;color:#ff9ba6}.btn.small{padding:6px 9px;font-size:12px}
+.lead{border:1px solid #29415f;border-radius:14px;padding:10px;margin:8px 0;background:#0b192d}.lead .topline{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.lead .name{font-weight:800}
+.badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid #3b5579;color:#b7d4f3;background:#102640}
+.lead pre,.pending pre,.proof pre,.memory pre{white-space:pre-wrap;font:12px/1.45 inherit;color:#c8dbf1;background:#081426;border:1px solid #243b59;border-radius:10px;padding:8px;margin:7px 0}
+.pending{border:1px solid #684f26;border-radius:14px;padding:10px;margin:8px 0;background:#1a1a1b}.pending textarea{width:100%;min-height:115px;background:#0a1729;border:1px solid #3e4a60;color:var(--txt);border-radius:10px;padding:9px}
+.err{color:#ff9ba6;font-size:12px;margin-top:5px}.ok{color:var(--ok)}
+.logline{border-left:3px solid var(--gold);padding:4px 0 4px 9px;margin:7px 0;font-size:12px;color:#c6d8ee}.logline small{color:var(--dim);display:block}
+.agent{border:1px solid #2a4465;border-radius:13px;padding:10px;background:#0b1b2e}.agent b{color:var(--gold2)}.agent p{margin:5px 0 0;font-size:12px;color:var(--dim)}
+.check{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #243b59;font-size:13px}.check:last-child{border-bottom:0}.check input{width:17px;height:17px;accent-color:var(--gold);margin-top:2px}.check.done span{text-decoration:line-through;color:#657992}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}.dayhead h3{margin:0}.daycard.today{border-color:var(--gold);box-shadow:0 0 0 1px rgba(230,183,92,.16) inset}
+.sr{position:absolute;left:-9999px}footer{padding:16px;text-align:center;color:#62758d;font-size:11px}a{color:#76cfff}
+</style>
+</head>
+<body>
+<header><div class="brand">MADO <small>V2 · prototype local · pas encore reliée à une IA externe</small></div><div class="pill"><span class="dot"></span>mode local</div></header>
+<nav class="tabs" id="tabs"><button data-t="home" class="on">MADO</button><button data-t="agenda">Agenda</button><button data-t="crm">CRM &amp; Call center</button><button data-t="memo">Mémoire</button><button data-t="proofs">Preuves</button></nav>
+<main>
+<section class="tab on" id="tab-home"><div class="hero">
+<div class="stage" id="stage"><div class="halo"></div><div class="ring r2"></div><div class="ring"></div><div class="hud"><b>MADO</b> · avatar actif</div><div class="tagline">voix navigateur · mémoire locale</div><div id="avatar"><svg viewBox="0 0 320 470" role="img" aria-label="Avatar animé de MADO">
+<defs>
+<radialGradient id="skin" cx="48%" cy="35%" r="78%"><stop offset="0" stop-color="#d99a74"/><stop offset=".62" stop-color="#a25d3c"/><stop offset="1" stop-color="#683823"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e641f"/><stop offset=".45" stop-color="#ffe3a1"/><stop offset="1" stop-color="#b5812e"/></linearGradient>
+<linearGradient id="shirt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9d8e8"/></linearGradient>
+<linearGradient id="iris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1710"/><stop offset="1" stop-color="#6f4025"/></linearGradient>
+<filter id="softglow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g id="madoFigure">
+<g fill="#1d100c">
+<circle cx="94" cy="174" r="43"/><circle cx="226" cy="174" r="43"/><circle cx="110" cy="132" r="40"/><circle cx="210" cy="132" r="40"/><circle cx="160" cy="119" r="46"/><circle cx="83" cy="222" r="34"/><circle cx="237" cy="222" r="34"/><circle cx="103" cy="264" r="29"/><circle cx="217" cy="264" r="29"/>
+</g>
+<path d="M45 470 C46 398 85 354 128 339 L192 339 C236 351 274 395 276 470 Z" fill="url(#shirt)" stroke="#b9cbdc" stroke-width="2"/>
+<path d="M128 345 L160 390 L192 345 L177 334 L143 334 Z" fill="#e9f1f9" stroke="#c9d8e8" stroke-width="1.5"/>
+<path d="M130 292 L130 350 Q160 364 190 350 L190 292 Z" fill="#8a4c30"/>
+<g id="madoHead">
+<ellipse cx="160" cy="214" rx="65" ry="80" fill="url(#skin)" stroke="#5b2e1d" stroke-width="1.5"/>
+<path d="M95 176 Q160 127 225 176 L221 199 Q160 154 99 199 Z" fill="url(#gold)" stroke="#72501a" stroke-width="1.5"/>
+<g class="eyes">
+<ellipse cx="133" cy="210" rx="13" ry="7" fill="#f5f1e8"/><ellipse cx="187" cy="210" rx="13" ry="7" fill="#f5f1e8"/>
+<circle cx="133" cy="210" r="6" fill="url(#iris)"/><circle cx="187" cy="210" r="6" fill="url(#iris)"/>
+<circle cx="131" cy="208" r="1.8" fill="#fff"/><circle cx="185" cy="208" r="1.8" fill="#fff"/>
+</g>
+<path d="M118 194 Q133 187 149 193" fill="none" stroke="#32180e" stroke-width="4" stroke-linecap="round"/>
+<path d="M171 193 Q187 187 202 194" fill="none" stroke="#32180e" stroke-width="4" stroke-linecap="round"/>
+<path d="M160 213 Q153 231 158 239 Q161 242 168 238" fill="none" stroke="#6d3522" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M140 265 Q160 254 180 265 Q160 262 140 265 Z" fill="#6d222b"/>
+<ellipse id="mouth" cx="160" cy="268" rx="17" ry="5" fill="#7d2933"/>
+<path d="M146 278 Q160 286 174 278" fill="none" stroke="#5b2026" stroke-width="2" stroke-linecap="round"/>
+<path d="M94 157 Q103 145 119 146" fill="none" stroke="#3a1d12" stroke-width="5" stroke-linecap="round"/>
+<path d="M201 146 Q218 145 226 157" fill="none" stroke="#3a1d12" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g fill="#1d100c"><circle cx="107" cy="150" r="15"/><circle cx="213" cy="150" r="15"/></g>
+<g id="armL">
+<path d="M84 397 Q38 390 35 347" fill="none" stroke="url(#shirt)" stroke-width="34" stroke-linecap="round"/>
+<circle cx="35" cy="344" r="15" fill="url(#skin)"/>
+</g>
+<g id="armR">
+<path d="M236 397 Q282 390 286 347" fill="none" stroke="url(#shirt)" stroke-width="34" stroke-linecap="round"/>
+<circle cx="287" cy="344" r="15" fill="url(#skin)"/>
+</g>
+<path d="M128 470 L148 390 M192 470 L172 390" stroke="#b9cbdc" stroke-width="1" opacity=".5"/>
+</g>
+</svg></div><div class="visual-status" id="visualStatus">En veille · l’avatar respire, regarde, cligne des yeux.</div></div>
+<div class="chat"><h2>Parle à MADO</h2><div id="chatlog"></div>
+<div class="chips"><button data-q="Quel est mon emploi du temps aujourd’hui ?">Emploi du temps</button><button data-q="Rappelle-moi les règles ThermoScanAI.">ThermoScanAI</button><button data-q="Où en est le CRM ?">État du CRM</button><button data-q="Qu’est-ce que tu sais faire ?">Capacités</button></div>
+<form class="chatbar" id="chatForm"><input id="chatInput" placeholder="Écris ou pose ta question…" autocomplete="off"><button class="mic" type="button" id="micBtn" title="Parler">🎙</button><button type="submit">Envoyer</button></form>
+<div class="muted" id="voiceHint">Voix : synthèse vocale du navigateur si disponible. Aucune clé API dans le navigateur.</div></div>
+</div></section>
+<section class="tab" id="tab-agenda"><div class="card"><h3>Emploi du temps Leads</h3><p class="muted">Coche ce qui est fait. Les coches restent sur cet appareil. Chaque journée commence par la routine ThermoScanAI de 09:00 à 09:45.</p></div><div id="agendaList"></div></section>
+<section class="tab" id="tab-crm"><div class="stat" id="crmStats"></div>
+<div class="card"><h3>Ajouter un prospect — aucune donnée inventée</h3>
+<div class="row"><div class="field"><label>Nom ou organisation</label><input id="lname" placeholder="Nom réel ou laisse vide"></div><div class="field"><label>Segment</label><select id="lseg"><option value="">— choisir —</option><option value="entreprise">Entreprise</option><option value="particulier">Particulier</option></select></div></div>
+<div class="row"><div class="field"><label>Source publique</label><input id="lsource" placeholder="Ex. Google Maps, site officiel, formulaire public"></div><div class="field"><label>URL de la source</label><input id="lurl" placeholder="https://…"></div></div>
+<div class="row"><div class="field"><label>Contact public (optionnel)</label><input id="lcontact" placeholder="Téléphone ou e-mail public vérifié"></div><div class="field"><label>Notes de qualification</label><input id="lnotes" placeholder="Besoin, taille, contexte"></div></div>
+<button class="btn" id="addLead">Ajouter au CRM</button><span class="muted" id="leadMsg"></span></div>
+<div class="grid two"><div><h3>Prospects</h3><div id="leadList"></div></div><div><h3>À valider par l’humain</h3><div id="pendingList"></div></div></div>
+<div class="card"><h3>Agents par domaine — 7 rôles</h3><div class="grid two" id="agentGrid"></div></div></section>
+<section class="tab" id="tab-memo"><div class="card"><h3>Mémoire projet</h3><p class="muted">Notes durables, stockées uniquement dans ce navigateur. Utile pour contexte, décisions et règles.</p><div class="field"><textarea id="memoText" placeholder="Écris une décision, une règle ou un fait vérifié…"></textarea></div><button class="btn" id="addMemo">Ajouter à la mémoire</button><div id="memoList"></div></div></section>
+<section class="tab" id="tab-proofs"><div class="card"><h3>Journal de preuves</h3><p class="muted">Journal local, ajout uniquement. Chaque ligne est horodatée. Exporte-le avant de changer d’appareil.</p><button class="btn blue small" id="exportBtn">Exporter les données JSON</button><label class="btn ghost small" style="display:inline-block">Importer un JSON<input id="importFile" class="sr" type="file" accept="application/json"></label><div id="proofList"></div></div></section>
+</main>
+<footer>MADO V2 — prototype local. Pas de paiement, aucun envoi automatique, aucun faux live. Les actions publiques restent soumises à validation humaine.</footer>
+<script>
+var LS="mado_v2_state_20261228";
+var DEFAULT={leads:[],pending:[],proofs:[],memory:[],chat:[],agenda:{},settings:{voice:true}};
+function nowISO(){return new Date().toISOString();}
+function loadState(){try{var s=JSON.parse(localStorage.getItem(LS)||"{}");return Object.assign({},DEFAULT,s,{leads:s.leads||[],pending:s.pending||[],proofs:s.proofs||[],memory:s.memory||[],chat:s.chat||[],agenda:s.agenda||{},settings:Object.assign({voice:true},s.settings||{})});}catch(e){return JSON.parse(JSON.stringify(DEFAULT));}}
+var state=loadState();
+function save(){localStorage.setItem(LS,JSON.stringify(state));}
+function uid(){return "x"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function proof(action,detail){state.proofs.unshift({id:uid(),at:nowISO(),action:action,detail:detail||""});if(state.proofs.length>500)state.proofs.length=500;save();rend();}
+function findLead(id){return state.leads.filter(function(l){return l.id===id;})[0];}
+var AGENDA=[
+ {date:"2026-12-28",day:"Lundi 28 décembre",label:"Agences immobilières — passé (reporté au 4 janvier)",items:["09:00–09:45 Routine ThermoScanAI","10:00–12:00 Agences immobilières — lot de 10 messages","14:00–16:00 Appels numéros publics vérifiés — reporté au lundi 4 janvier"]},
+ {date:"2026-12-29",day:"Mardi 29 décembre",label:"Particuliers propriétaires + pub ourson",items:["09:00–09:45 Routine ThermoScanAI : paiements, réponses, page, prochaine action","10:00–11:30 Pub ourson : préparer le dossier V0.1 ; lancer les clips gratuits seulement si feu vert ; textes Facebook, Instagram, Threads sans publier","11:30–12:30 Chercheur leads publics — propriétaires particuliers","14:00–16:00 Rédacteur + Qualificateur — messages particuliers en brouillon","16:00–16:30 CRM + preuves"]},
+ {date:"2026-12-30",day:"Mercredi 30 décembre",label:"Relances, objections, exemple fictif, rendez-vous",items:["09:00–09:45 Routine ThermoScanAI","10:00–11:00 Relances des prospects sans réponse depuis 48 h (vérifier la date réelle)","11:00–12:00 Objections : prix, pas maintenant, question DPE, délai","14:00–15:00 Exemple fictif clairement marqué EXEMPLE FICTIF","15:00–16:30 Rendez-vous : proposer des créneaux et noter au CRM","16:30–17:00 Clôture CRM + preuves"]},
+ {date:"2026-12-31",day:"Jeudi 31 décembre",label:"Tertiaire BACS, gestionnaires, artisans rénovation",items:["09:00–09:45 Routine ThermoScanAI","10:00–12:00 Chercheur leads publics — tertiaire BACS, gestionnaires, artisans de rénovation","14:00–16:00 Messages et fiches d’appel — numéros professionnels publics vérifiés","16:00–16:30 CRM + preuves"]},
+ {date:"2027-01-01",day:"Vendredi 1er janvier",label:"Influenceurs et partenaires",items:["09:00–09:45 Routine ThermoScanAI","10:00–12:00 Liste + messages ; contrepartie uniquement écrite ; aucune promesse de vues ou de gains","14:00–16:00 Suivi des réponses — aucune relance sans validation","16:00–16:30 CRM + preuves"]},
+ {date:"2027-01-02",day:"Samedi 2 janvier",label:"COZY comptines et vidéos",items:["09:00–09:45 Routine ThermoScanAI","10:00–12:00 Préparer comptines et vidéos, sous-titres, déclaration IA","14:00–16:00 Montage brouillon et planification — rien publié sans feu vert","16:00–16:30 CRM + preuves"]},
+ {date:"2027-01-03",day:"Dimanche 3 janvier",label:"Bilan chiffres réels, CRM propre",items:["09:00–09:45 Routine ThermoScanAI","10:00–11:00 Bilan uniquement avec chiffres réels — encaissé, prospects, messages, réponses humaines, refus, rendez-vous","11:00–12:00 Nettoyer le CRM — doublons, statuts, source, objection, prochaine action, preuves","12:00–12:30 Préparer la semaine suivante"]},
+ {date:"2027-01-04",day:"Lundi 4 janvier",label:"Agences immobilières — prochaine occurrence",items:["09:00–09:45 Routine ThermoScanAI","10:00–12:00 Agences immobilières — lot de 10 messages préparés","12:00–12:30 Vérificateur conformité","14:00–16:00 Appels aux numéros publics vérifiés","16:00–16:30 CRM"]}
+];
+function todayKey(){try{return new Date().toLocaleDateString("sv-SE");}catch(e){return "2026-12-28";}}
+var AGENTS=[
+ ["Chercheur leads publics","Trouve des entreprises ou particuliers dans des sources publiques autorisées ; colle la source et la date.","Aucune donnée inventée, achetée ou prise dans un espace privé."],
+ ["Qualificateur entreprise/particulier","Classe : segment, besoin, maturité, statut.","Ne note pas une entreprise sans source."],
+ ["Rédacteur","Prépare messages, variantes, réponses et relances.","N’envoie rien."],
+ ["Téléprospecteur","Prépare fiche d’appel, script, résumé et objection.","Ne compose qu’avec feu vert, sur des numéros publics vérifiés."],
+ ["Vérificateur conformité","Contrôle : pas de diagnostic, pas de DPE, pas de gains garantis, pas de fausse preuve.","Ne valide jamais sans source."],
+ ["Mémoire CRM","Tient source, statut, objection, prochaine action, preuve, paiement.","N’invente aucun historique."],
+ ["Diffuseur","Envoie ou publie uniquement après feu vert de David.","Aucun envoi automatique sans validation ; respecte le refus."]
+];
+function scanCompliance(t){var errs=[];var x=String(t||"");var tmp=x.replace(/pas un DPE réglementaire/ig,"");if(tmp.toUpperCase().indexOf("DPE")>=0)errs.push("DPE : autorisé seulement dans la formule exacte « pas un DPE réglementaire ».");if(x.toLowerCase().indexOf("diagnostic")>=0)errs.push("Le mot « diagnostic » est interdit : écrire « pré-audit thermique assisté par IA ».");if(/garanti|garantie|garantis|garanties/i.test(x))errs.push("Aucune garantie : retirer « garanti » ou « garantie ».");if(/audit réglementaire|certifié|certification/i.test(x))errs.push("Ne pas présenter ThermoScanAI comme un audit réglementaire ou certifié.");if(/témoignage|avis client|meilleur client|partenaire officiel/i.test(x))errs.push("Pas de faux avis, faux client ni partenaire officiel.");return errs;}
+function buildMessage(l){var prenom=(l.name||"").trim();var bonjour=prenom?("Bonjour "+prenom+","):"Bonjour,";var common="Je me permets de vous présenter ThermoScanAI : un pré-audit thermique assisté par IA, indicatif, pas un DPE réglementaire. Il aide à visualiser où un logement perd de la chaleur. Les formules sont Essentiel 199 €, Complet 349 € et Premium 599 €. Le rapport est livré sous 48 h ouvrées après paiement et réception des informations.";if(l.segment==="entreprise")return bonjour+" "+common+" Seriez-vous disponible pour un échange court cette semaine ?";if(l.segment==="particulier")return bonjour+" "+common+" Si vous souhaitez en savoir plus, répondez simplement à ce message.";return bonjour+" "+common;}
+function buildCallSheet(l){return "FICHE D’APPEL — "+(l.name||"prospect sans nom")+" | "+(l.segment||"segment à qualifier")+" | Source : "+(l.source||"manquante")+" "+(l.url||"")+" || Ouverture : Bonjour, je vous appelle au sujet de ThermoScanAI, un pré-audit thermique assisté par IA, indicatif, pas un DPE réglementaire. || Questions : 1) Est-ce un logement ou un bâtiment professionnel ? 2) Quel est le besoin principal ? 3) Qui décide ? 4) Quel délai ? || Objection prix : les formules sont Essentiel 199 €, Complet 349 €, Premium 599 € ; aucun devis ne vaut engagement avant validation. || Objection DPE : ce n’est pas un DPE réglementaire, c’est un pré-audit indicatif assisté par IA. || Suite : proposer un créneau et noter la prochaine action dans le CRM. || Rappel : ne jamais promettre d’économie ou d’aide garantie.";}
+function addLeadFromForm(){var name=document.getElementById("lname").value.trim(),seg=document.getElementById("lseg").value,source=document.getElementById("lsource").value.trim(),url=document.getElementById("lurl").value.trim(),contact=document.getElementById("lcontact").value.trim(),notes=document.getElementById("lnotes").value.trim(),msg=document.getElementById("leadMsg");if(!seg||!source){msg.textContent="Segment et source publique obligatoires. Rien n’est inventé.";return;}var l={id:uid(),name:name,segment:seg,source:source,url:url,contact:contact,notes:notes,status:"à qualifier",objection:"",nextAction:"",nextDate:"",payment:"aucun paiement vérifié",optout:false,createdAt:nowISO(),updatedAt:nowISO()};state.leads.unshift(l);save();proof("Prospect ajouté au CRM",(name||"sans nom")+" · "+seg+" · source: "+source);["lname","lsource","lurl","lcontact","lnotes"].forEach(function(id){document.getElementById(id).value="";});document.getElementById("lseg").value="";msg.textContent="Ajouté. Statut : à qualifier.";}
+function qualify(id){var l=findLead(id);if(!l)return;if(!l.name||!l.source){alert("Qualification refusée : nom et source manquants.");return;}l.status="qualifié";l.updatedAt=nowISO();save();proof("Qualification entreprise/particulier",(l.name||"sans nom")+" · "+l.segment);rend();}
+function prepMessage(id){var l=findLead(id);if(!l)return;if(!l.name||!l.source){alert("Message refusé : nom et source manquants.");return;}if(l.optout){alert("Refus respecté : aucune relance ni message pour ce prospect.");return;}var p={id:uid(),leadId:id,kind:"message",text:buildMessage(l),status:"à valider",createdAt:nowISO()};state.pending.unshift(p);l.status="à valider";l.updatedAt=nowISO();save();proof("Brouillon message créé par Rédacteur",(l.name||"sans nom")+" · en attente de validation humaine");rend();}
+function prepCall(id){var l=findLead(id);if(!l)return;if(!l.name||!l.source){alert("Fiche d’appel refusée : nom et source manquants.");return;}var p={id:uid(),leadId:id,kind:"appel",text:buildCallSheet(l),status:"à valider",createdAt:nowISO()};state.pending.unshift(p);l.status="fiche d’appel prête";l.updatedAt=nowISO();save();proof("Fiche d’appel créée par Téléprospecteur",(l.name||"sans nom")+" · en attente de validation humaine");rend();}
+function approvePending(pid){var p=state.pending.filter(function(x){return x.id===pid;})[0];if(!p)return;var ta=document.getElementById("ta_"+pid);if(ta)p.text=ta.value;var errs=scanCompliance(p.text);var err=document.getElementById("err_"+pid);if(errs.length){if(err)err.textContent=errs.join(" ");proof("Validation bloquée par Vérificateur conformité",(findLead(p.leadId)||{}).name||"");return;}p.status="approuvé";p.approvedAt=nowISO();var l=findLead(p.leadId);if(l){l.status="message prêt";l.updatedAt=nowISO();}save();proof("Validation humaine : "+p.kind+" approuvé",(l?(l.name||"sans nom"):"")+" · prêt pour envoi manuel");rend();}
+function rejectPending(pid){var p=state.pending.filter(function(x){return x.id===pid;})[0];if(!p)return;p.status="refusé";var l=findLead(p.leadId);if(l)l.status="qualifié";save();proof("Validation humaine : "+p.kind+" refusé",(l?(l.name||"sans nom"):""));rend();}
+function setOptout(id,val){var l=findLead(id);if(!l)return;l.optout=val;l.status=val?"refusé":l.status;l.updatedAt=nowISO();save();proof(val?"Refus enregistré — aucune relance":"Refus retiré",l.name||"sans nom");rend();}
+function renderStats(){var accepted=state.leads.filter(function(l){return l.status==="payé";}).length;document.getElementById("crmStats").innerHTML="<div><b>"+state.leads.length+"</b>prospects</div><div><b>"+state.pending.filter(function(p){return p.status==="à valider";}).length+"</b>à valider</div><div><b>"+state.proofs.length+"</b>preuves</div><div><b>0 €</b>paiement vérifié dans cette app</div>";}
+function renderLeads(){var el=document.getElementById("leadList");if(!state.leads.length){el.innerHTML="<div class=card><p class=muted>Aucun prospect. Ajoute uniquement une source publique réelle.</p></div>";return;}el.innerHTML=state.leads.map(function(l){return "<div class=lead><div class=topline><div><div class=name>"+esc(l.name||"Sans nom")+"</div><span class=badge>"+esc(l.segment||"—")+"</span> <span class=badge>"+esc(l.status)+"</span></div><div><button class='btn small ghost' data-qual='"+l.id+"'>Qualifier</button></div></div><div class=muted style='margin-top:5px'>Source : "+esc(l.source||"—")+(l.url?" · "+esc(l.url):"")+"</div><div class=row style='margin-top:7px'><div class=field><label>Objection</label><input id='ob_"+l.id+"' value='"+esc(l.objection)+"'></div><div class=field><label>Prochaine action</label><input id='na_"+l.id+"' value='"+esc(l.nextAction)+"'></div></div><div class=row><div class=field><label>Statut</label><select id='st_"+l.id+"'>"+["à qualifier","qualifié","message prêt","à valider","fiche d’appel prête","envoyé","répondu","objection","rendez-vous","refusé","paiement à vérifier","payé"].map(function(s){return "<option"+(s===l.status?" selected":"")+">"+s+"</option>"}).join("")+"</select></div><div class=field><label>Paiement vérifié</label><input id='pay_"+l.id+"' value='"+esc(l.payment)+"'></div></div><div><button class='btn small ghost' data-save='"+l.id+"'>Enregistrer fiche</button><button class='btn small blue' data-msg='"+l.id+"'>Préparer message</button><button class='btn small blue' data-call='"+l.id+"'>Fiche d’appel</button><button class='btn small "+(l.optout?"red":"ghost")+"' data-opt='"+l.id+"'>"+(l.optout?"Refus actif — retirer":"Marquer refus")+"</button></div></div>";}).join("");}
+function renderPending(){var el=document.getElementById("pendingList"),ps=state.pending.filter(function(p){return p.status==="à valider";});if(!ps.length){el.innerHTML="<div class=card><p class=muted>Rien à valider. Le Diffuseur attend ton feu vert.</p></div>";return;}el.innerHTML=ps.map(function(p){var l=findLead(p.leadId)||{};return "<div class=pending id='p_"+p.id+"'><div><span class=badge>"+esc(p.kind)+"</span> <b>"+esc(l.name||"sans nom")+"</b></div><textarea id='ta_"+p.id+"'>"+esc(p.text)+"</textarea><div class=err id='err_"+p.id+"'></div><button class='btn small' data-approve='"+p.id+"'>Valider</button><button class='btn small red' data-reject='"+p.id+"'>Refuser</button></div>";}).join("");}
+function renderAgenda(){var k=todayKey();document.getElementById("agendaList").innerHTML=AGENDA.map(function(a){var items=a.items.map(function(it,i){var key="a__"+a.date+"__"+i,done=!!state.agenda[key];return "<label class='check"+(done?" done":"")+"'><input type=checkbox data-akey='"+key+"'"+(done?" checked":"")+"><span>"+esc(it)+"</span></label>";}).join("");return "<div class='card daycard"+(a.date===k?" today":"")+"'><div class=dayhead><h3>"+esc(a.day)+"</h3><span class=badge>"+esc(a.date)+"</span></div><div class=muted style='margin-bottom:7px'>"+esc(a.label)+"</div>"+items+"</div>";}).join("");}
+function renderMemory(){var el=document.getElementById("memoList");if(!state.memory.length){el.innerHTML="<p class=muted>Aucune note.</p>";return;}el.innerHTML=state.memory.map(function(m){return "<pre><b>"+esc(m.at.slice(0,16).replace("T"," "))+"</b> "+esc(m.text)+"</pre>";}).join("");}
+function renderProofs(){var el=document.getElementById("proofList");if(!state.proofs.length){el.innerHTML="<p class=muted>Aucune preuve.</p>";return;}el.innerHTML=state.proofs.slice(0,120).map(function(p){return "<div class=logline><small>"+esc(p.at.replace("T"," ").slice(0,19))+"</small><b>"+esc(p.action)+"</b> "+esc(p.detail)+"</div>";}).join("");}
+function renderChat(){var c=document.getElementById("chatlog");c.innerHTML=state.chat.slice(-25).map(function(m){return "<div class='msg "+m.role+"'>"+esc(m.text)+"</div>";}).join("");c.scrollTop=c.scrollHeight;}
+function renderAgents(){var el=document.getElementById("agentGrid");if(!el)return;el.innerHTML=AGENTS.map(function(a){return "<div class=agent><b>"+esc(a[0])+"</b><p>"+esc(a[1])+"</p><p>Interdit : "+esc(a[2])+"</p></div>";}).join("");}
+function rend(){renderStats();renderLeads();renderPending();renderAgenda();renderMemory();renderProofs();renderChat();renderAgents();}
+function addChat(role,text){state.chat.push({role:role,text:text,at:nowISO()});if(state.chat.length>80)state.chat.splice(0,state.chat.length-80);save();renderChat();}
+function speak(text){var st=document.getElementById("stage");if(!("speechSynthesis" in window)){document.getElementById("voiceHint").textContent="Voix indisponible dans ce navigateur. Le texte reste affiché.";return;}try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);var vs=speechSynthesis.getVoices();var fr=vs.filter(function(v){return /^fr/i.test(v.lang);})[0];if(fr)u.voice=fr;u.lang="fr-FR";u.rate=1.03;u.pitch=1.04;u.onstart=function(){st.classList.add("speaking");document.getElementById("visualStatus").textContent="MADO parle · bouche, tête et gestes animés.";};u.onend=function(){st.classList.remove("speaking","wave","point");document.getElementById("visualStatus").textContent="En veille · l’avatar respire, regarde, cligne des yeux.";};u.onerror=function(){st.classList.remove("speaking","wave","point");};speechSynthesis.speak(u);}catch(e){}}
+function gesture(q,a){var s=document.getElementById("stage");s.classList.remove("wave","point");var t=(q+" "+a).toLowerCase();if(/bonjour|salut|coucou|merci/.test(t))s.classList.add("wave");else if(/emploi|agenda|prix|tarif|thermoscan/.test(t))s.classList.add("point");setTimeout(function(){s.classList.remove("wave","point");},2300);}
+function answer(q){var x=(q||"").toLowerCase();var k=todayKey();var a=AGENDA.filter(function(z){return z.date===k;})[0]||AGENDA[1];if(/bonjour|salut|coucou/.test(x))return "Bonjour. Je suis MADO, ton assistante animée. Aujourd’hui : "+a.day+" — "+a.label+". Dis-moi si tu veux l’emploi du temps détaillé, l’état du CRM ou les règles ThermoScanAI.";if(/emploi du temps|agenda|programme|aujourd/.test(x))return a.day+" — "+a.label+". "+a.items.join(" · ");if(/thermoscan|prix|tarif|dpe|diagnostic/.test(x))return "ThermoScanAI est un pré-audit thermique assisté par IA, indicatif, pas un DPE réglementaire. Formules : Essentiel 199 €, Complet 349 €, Premium 599 €. Rapport sous 48 h ouvrées après paiement et réception des informations. Rien n’est garanti.";if(/crm|prospect|lead/.test(x))return "CRM local : "+state.leads.length+" prospects, "+state.pending.filter(function(p){return p.status==="à valider";}).length+" action(s) à valider, "+state.proofs.length+" preuves. Aucun envoi automatique : le Diffuseur attend ton feu vert.";if(/sais faire|capacit|peux-tu|que fais/.test(x))return "Je parle et je bouge dans cette démo locale : voix du navigateur, bouche et gestes animés, mémoire locale. Je gère l’agenda, les 7 rôles du call center IA, le CRM, les brouillons, la validation humaine et le journal de preuves. Je ne suis pas encore reliée à un modèle IA externe.";if(/memoire|mémoire/.test(x))return state.memory.length?("Dernière mémoire : "+state.memory[0].text):"Aucune note en mémoire. Tu peux en ajouter dans l’onglet Mémoire.";if(/paiement|encaiss/.test(x))return "Je n’ai pas accès ici au compte Stripe. Aucun montant n’est déclaré comme encaissé dans cette application : 0 € vérifié. Il faut contrôler Stripe directement.";if(/qui es-tu|mado/.test(x))return "Je suis MADO V2, prototype local. Mon avatar est animé et je réponds avec la voix du navigateur. Je ne suis pas encore un avatar photoréaliste connecté en temps réel à une IA externe.";return "Je comprends : « "+q+" ». Dans ce prototype local, essaie « emploi du temps », « ThermoScanAI », « état du CRM » ou « capacités ». Pour une réponse IA libre, il faudra brancher un moteur externe côté serveur, sans clé API dans le navigateur.";}
+function say(userText){addChat("user",userText);var a=answer(userText);addChat("bot",a);gesture(userText,a);if(state.settings.voice)speak(a);}
+function onChat(e){if(e&&e.preventDefault)e.preventDefault();var inp=document.getElementById("chatInput");var v=inp.value.trim();if(!v)return;inp.value="";say(v);}
+rend();addChat("bot","Bonjour, je suis MADO. Je bouge, je parle et je garde la mémoire de ce projet sur cet appareil. Pose-moi une question ou ouvre l’emploi du temps.");
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;document.querySelectorAll("nav.tabs button").forEach(function(x){x.classList.remove("on");});b.classList.add("on");document.querySelectorAll("section.tab").forEach(function(x){x.classList.remove("on");});document.getElementById("tab-"+b.getAttribute("data-t")).classList.add("on");});
+document.getElementById("chatForm").addEventListener("submit",onChat);
+document.querySelectorAll(".chips button").forEach(function(b){b.onclick=function(){say(b.getAttribute("data-q"));};});
+document.getElementById("addLead").onclick=addLeadFromForm;
+document.getElementById("addMemo").onclick=function(){var t=document.getElementById("memoText").value.trim();if(!t)return;state.memory.unshift({id:uid(),at:nowISO(),text:t});document.getElementById("memoText").value="";save();proof("Mémoire projet ajoutée",t);rend();};
+document.getElementById("exportBtn").onclick=function(){var b=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="mado-v2-donnees.json";a.click();};
+document.getElementById("importFile").onchange=function(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);state=Object.assign({},DEFAULT,d);save();rend();addChat("bot","Données importées. Mémoire locale mise à jour.");}catch(err){alert("JSON invalide.");}};r.readAsText(f);};
+document.addEventListener("click",function(e){var t=e.target;if(t.dataset.qual)qualify(t.dataset.qual);else if(t.dataset.msg)prepMessage(t.dataset.msg);else if(t.dataset.call)prepCall(t.dataset.call);else if(t.dataset.approve)approvePending(t.dataset.approve);else if(t.dataset.reject)rejectPending(t.dataset.reject);else if(t.dataset.save){var id=t.dataset.save;var l=findLead(id);if(l){l.objection=document.getElementById("ob_"+id).value;l.nextAction=document.getElementById("na_"+id).value;l.status=document.getElementById("st_"+id).value;l.payment=document.getElementById("pay_"+id).value;l.updatedAt=nowISO();save();proof("Fiche CRM mise à jour",(l.name||"sans nom")+" · "+l.status);rend();}}else if(t.dataset.opt){var l2=findLead(t.dataset.opt);if(l2)setOptout(l2.id,!l2.optout);}});
+document.getElementById("agendaList").addEventListener("change",function(e){if(e.target.dataset.akey){state.agenda[e.target.dataset.akey]=e.target.checked;save();renderAgenda();}});
+document.getElementById("micBtn").onclick=function(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){alert("Reconnaissance vocale non disponible dans ce navigateur. Utilise le clavier.");return;}try{var r=new SR();r.lang="fr-FR";r.interimResults=false;r.maxAlternatives=1;r.onresult=function(ev){var v=ev.results[0][0].transcript;document.getElementById("chatInput").value=v;say(v);};r.onerror=function(){alert("Micro indisponible ou refusé.");};r.start();}catch(err){alert("Micro indisponible.");}};
+if("speechSynthesis" in window){speechSynthesis.onvoiceschanged=function(){};}
+</script>
+</body>
+</html>

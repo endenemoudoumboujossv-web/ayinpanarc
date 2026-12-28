@@ -1,0 +1,17 @@
+services:
+  ayinpanarc:
+    build: .
+    ports:
+      - "8787:8787"
+    environment:
+      - AYIN_DB=/data/ayinpanarc.db
+      - AYIN_WORKSPACE=/data/workspace
+      # Renseignez seulement les cles que vous voulez utiliser :
+      # - OPENAI_API_KEY=
+      # - ANTHROPIC_API_KEY=
+      # - GEMINI_API_KEY=
+      # - MISTRAL_API_KEY=
+      # - DEEPSEEK_API_KEY=
+      # - OLLAMA_BASE_URL=http://host.docker.internal:11434
+    volumes:
+      - ./data:/data

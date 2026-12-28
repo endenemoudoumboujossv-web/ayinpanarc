@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYINPANARC — console du noyau V0.1</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b1020; --card:#141b33; --line:#26304f; --txt:#e8ecf8; --muted:#95a0c2; --acc:#6c8cff; --ok:#3ddc97; --warn:#ffb454; --bad:#ff6b6b; }
+  * { box-sizing:border-box; } body { margin:0; font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  header { padding:18px 20px 10px; border-bottom:1px solid var(--line); } h1 { margin:0; font-size:20px; letter-spacing:.5px; }
+  .sub { color:var(--muted); font-size:13px; } .badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; border:1px solid var(--line); }
+  .ok{color:var(--ok);border-color:var(--ok)} .warn{color:var(--warn);border-color:var(--warn)} .bad{color:var(--bad);border-color:var(--bad)}
+  nav { display:flex; gap:8px; padding:12px 20px; flex-wrap:wrap; }
+  nav button { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 14px; cursor:pointer; }
+  nav button.on { border-color:var(--acc); color:#fff; background:#1c2750; }
+  main { max-width:900px; margin:0 auto; padding:0 16px 40px; } section { display:none; } section.on { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:10px 0; }
+  textarea, input[type=text] { width:100%; background:#0e1530; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:10px; font:inherit; resize:vertical; }
+  button.act { background:var(--acc); color:#061030; border:0; border-radius:8px; padding:9px 16px; font-weight:600; cursor:pointer; margin-top:8px; }
+  button.act.ghost { background:transparent; color:var(--txt); border:1px solid var(--line); }
+  button.act.okb { background:var(--ok); } button.act.badb { background:var(--bad); color:#fff; }
+  button:disabled { opacity:.5; cursor:wait; }
+  .msg { white-space:pre-wrap; } .who { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .step { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px dashed var(--line); } .step:first-child { border-top:0; }
+  .muted { color:var(--muted); font-size:13px; } pre { white-space:pre-wrap; word-break:break-word; font-size:13px; margin:6px 0 0; }
+  .err { color:var(--bad); }
+</style>
+</head>
+<body>
+<header>
+  <h1>AYINPANARC <span class="badge" id="ver">noyau V1</span></h1>
+  <div class="sub">Open source MIT · l'IA propose, l'humain autorise, l'exécution est journalisée. <span class="badge" id="etat">connexion…</span></div>
+</header>
+<nav id="tabs">
+  <button data-t="chat" class="on">Discussion</button>
+  <button data-t="missions">Missions</button>
+  <button data-t="modules">Modules</button>
+  <button data-t="journal">Journal de preuves</button>
+</nav>
+<main>
+  <section id="chat" class="on">
+    <div class="card" id="chatlog"><div class="muted">Écrivez un message. Sans clé de modèle configurée sur le serveur, le noyau répond « mode local » : ce n'est pas une IA.</div></div>
+    <div class="card">
+      <form id="chatForm"><textarea id="chatInput" rows="2" placeholder="Votre message…"></textarea><button class="act" type="submit">Envoyer</button></form>
+    </div>
+  </section>
+
+  <section id="missions">
+    <div class="card">
+      <form id="missionForm"><input type="text" id="goalInput" placeholder="Objectif de la mission (ex. : préparer une fiche de synthèse sur la rénovation thermique)"><button class="act" type="submit">Créer la mission</button></form>
+      <div class="muted">Chaque étape sensible (écriture de fichier, action externe) attend votre autorisation.</div>
+    </div>
+    <div id="missionList"></div>
+  </section>
+
+  <section id="modules"><div id="moduleList"></div></section>
+  <section id="journal"><div id="journalBox"></div></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+async function api(method, path, body) {
+  let r; try { r = await fetch(path, { method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined }); }
+  catch (e) { throw new Error('Serveur injoignable : lancez « npm start » puis ouvrez http://localhost:8787.'); }
+  let j = null; try { j = await r.json(); } catch (e) { throw new Error('Réponse illisible du serveur (HTTP ' + r.status + ').'); }
+  if (!r.ok || j.ok === false) throw new Error((j && j.error && j.error.message) || ('Erreur HTTP ' + r.status));
+  return j.data;
+}
+// onglets
+document.querySelectorAll('#tabs button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('#tabs button').forEach((x) => x.classList.toggle('on', x === b));
+  document.querySelectorAll('main section').forEach((s) => s.classList.toggle('on', s.id === b.dataset.t));
+  if (b.dataset.t === 'journal') loadJournal(); if (b.dataset.t === 'missions') loadMissions(); if (b.dataset.t === 'modules') loadModules();
+}));
+function addMsg(who, text, cls) { const d = document.createElement('div'); d.className = 'card'; d.innerHTML = '<div class="who">' + esc(who) + '</div><div class="msg ' + (cls || '') + '">' + esc(text) + '</div>'; $('#chatlog').appendChild(d); d.scrollIntoView({ block: 'nearest' }); }
+$('#chatForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault(); const input = $('#chatInput'); const text = input.value.trim(); if (!text) return;
+  input.value = ''; addMsg('Vous', text);
+  try { const d = await api('POST', '/api/v1/chat', { message: text }); addMsg('AYINPANARC · ' + d.provider + (d.model ? ' / ' + d.model : '') + (d.memories.length ? ' · ' + d.memories.length + ' souvenir(s)' : ''), d.reply); }
+  catch (e) { addMsg('Erreur', e.message, 'err'); }
+});
+const ST = { draft:'brouillon', running:'en cours', awaiting_approval:'attente de votre autorisation', done:'terminée', failed:'échec', rejected:'refusée', pending:'à venir', awaiting:'en attente' };
+async function loadMissions() {
+  const box = $('#missionList'); box.innerHTML = '<div class="muted">Chargement…</div>';
+  try { const list = await api('GET', '/api/v1/missions'); box.innerHTML = list.length ? '' : '<div class="card muted">Aucune mission pour le moment.</div>';
+    for (const m of list) box.appendChild(renderMission(m)); } catch (e) { box.innerHTML = '<div class="card err">' + esc(e.message) + '</div>'; }
+}
+function renderMission(m) {
+  const el = document.createElement('div'); el.className = 'card';
+  let html = '<div><b>' + esc(m.goal) + '</b></div><div class="muted">Agent : ' + esc(m.agent) + ' · statut : <span class="badge">' + esc(ST[m.status] || m.status) + '</span></div>';
+  for (const s of m.steps) {
+    html += '<div class="step"><div><div>' + esc(s.id + '. ' + s.title) + '</div><div class="muted">outil : ' + esc(s.tool) + ' · risque : ' + esc(s.risk) + (s.error ? ' · <span class="err">' + esc(s.error) + '</span>' : '') + '</div></div><div class="badge">' + esc(ST[s.status] || s.status) + '</div></div>';
+  }
+  el.innerHTML = html;
+  if (['draft', 'running', 'awaiting_approval'].includes(m.status)) {
+    const awaiting = m.steps.find((s) => s.status === 'awaiting_approval' && s.approvalId);
+    if (awaiting) {
+      const yes = document.createElement('button'); yes.className = 'act okb'; yes.textContent = 'Autoriser ' + awaiting.id;
+      yes.onclick = async () => { yes.disabled = true; try { await api('POST', '/api/v1/missions/' + m.id + '/steps/' + awaiting.id + '/approve', { decision: 'approved' }); await api('POST', '/api/v1/missions/' + m.id + '/run'); await loadMissions(); } catch (e) { alert(e.message); yes.disabled = false; } };
+      const no = document.createElement('button'); no.className = 'act badb'; no.textContent = 'Refuser ' + awaiting.id; no.style.marginLeft = '8px';
+      no.onclick = async () => { no.disabled = true; try { await api('POST', '/api/v1/missions/' + m.id + '/steps/' + awaiting.id + '/approve', { decision: 'rejected' }); await loadMissions(); } catch (e) { alert(e.message); no.disabled = false; } };
+      el.appendChild(yes); el.appendChild(no);
+    } else {
+      const go = document.createElement('button'); go.className = 'act'; go.textContent = m.status === 'draft' ? 'Lancer la mission' : 'Continuer';
+      go.onclick = async () => { go.disabled = true; try { await api('POST', '/api/v1/missions/' + m.id + '/run'); await loadMissions(); } catch (e) { alert(e.message); go.disabled = false; } };
+      el.appendChild(go);
+    }
+  }
+  return el;
+}
+$('#missionForm').addEventListener('submit', async (ev) => {
+  ev.preventDefault(); const i = $('#goalInput'); const goal = i.value.trim(); if (!goal) return;
+  try { await api('POST', '/api/v1/missions', { goal }); i.value = ''; await loadMissions(); } catch (e) { alert(e.message); }
+});
+async function loadModules() {
+  const box = $('#moduleList'); box.innerHTML = '<div class="muted">Chargement…</div>';
+  try { const info = await api('GET', '/api/v1/info'); let h = '<div class="card"><b>Fournisseurs de modèles</b>';
+    for (const p of info.providers) h += '<div class="step"><span>' + esc(p.label) + ' <span class="muted">' + esc(p.model || '') + '</span></span><span class="badge ' + (p.configured ? 'ok' : '') + '">' + (p.configured ? 'prêt' : 'non configuré') + '</span></div>';
+    h += '</div><div class="card"><b>Les 12 modules</b>';
+    for (const m of info.modules) { const cls = m.status === 'v1' ? 'ok' : m.status === 'partiel' ? 'warn' : ''; h += '<div class="step"><div><b>' + esc(m.name) + '</b><div class="muted">' + esc(m.detail) + '</div></div><span class="badge ' + cls + '">' + esc(m.status) + '</span></div>'; }
+    h += '</div><div class="muted">' + esc(info.policy.rule) + '</div>'; box.innerHTML = h; } catch (e) { box.innerHTML = '<div class="card err">' + esc(e.message) + '</div>'; }
+}
+async function loadJournal() {
+  const box = $('#journalBox'); box.innerHTML = '<div class="muted">Chargement…</div>';
+  try { const d = await api('GET', '/api/v1/audit');
+    let h = '<div class="card">Intégrité de la chaîne : <span class="badge ' + (d.chain.ok ? 'ok' : 'bad') + '">' + (d.chain.ok ? 'OK' : 'ROMPUE') + '</span> <span class="muted">' + esc(d.chain.count) + ' entrée(s) ' + (d.chain.ok ? '' : '— rupture à l’entrée ' + esc(d.chain.brokenAt)) + '</span></div>';
+    h += '<div class="card"><pre>' + esc(JSON.stringify(d.entries.slice(0, 50), null, 1)) + '</pre></div>'; box.innerHTML = h; } catch (e) { box.innerHTML = '<div class="card err">' + esc(e.message) + '</div>'; }
+}
+(async () => { try { const h = await api('GET', '/health'); const e = $('#etat'); e.textContent = 'serveur ' + h.version + ' · ' + h.status; e.className = 'badge ok'; $('#ver').textContent = 'noyau V' + h.version; } catch (err) { const e = $('#etat'); e.textContent = 'serveur hors ligne'; e.className = 'badge bad'; document.getElementById('chatlog').innerHTML = '<div class="card err">' + esc(err.message) + '</div>'; } })();
+</script>
+</body>
+</html>

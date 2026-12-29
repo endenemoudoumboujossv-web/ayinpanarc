@@ -73,3 +73,25 @@ Le réseau social tourne réellement dans le même serveur et la même base que 
 ### Limites V0.2
 
 Pas d'authentification (démonstration locale à ne pas exposer sur Internet), pas de fédération, pas de messages privés, pas de suppression de publication, pas de modération. État des applications figé à l'inventaire du 27 décembre 2026.
+
+---
+
+## Pôle Télétravail V0.3 (v0.3.0) — 29 décembre 2026
+
+La V0.3 ajoute **AYIN TÉLÉTRAVAIL** (`/teletravail` et page statique `teletravail.html`) :
+
+- 14 plateformes réunies : TELUS Digital AI Community, Outlier, Welo Data, Clickworker, Mindrift, Appen / CrowdGen, OneForma, Prolific, RWS TrainAI, Lionbridge AI Opportunities, GoTranscript, TranscribeMe, Rev et Tafio.
+- Priorités, filtres et suivi **local** des statuts (à faire, compte créé, candidature envoyée, test en cours, en attente, refusé). Les notes restent dans le navigateur ; rien n'est envoyé.
+- Règles affichées : inscription gratuite, ne jamais payer pour postuler, vérifier l'éligibilité pays et le droit au travail, aucune promesse de place ni de revenu, anglais élémentaire annoncé honnêtement, objectif de 20 h par semaine.
+- Les comptes et les tests restent faits par l'utilisateur. AYINPANARC ouvre les pages officielles et garde la trace locale, rien de plus.
+
+### Démarrer
+
+```bash
+npm start      # console : http://localhost:8787 — télétravail : http://localhost:8787/teletravail
+npm test       # 11 tests automatisés
+```
+
+### Limites V0.3
+
+Les liens externes ne sont pas des intégrations ni des promesses de mission. Les taux et disponibilités changent ; vérifier chaque page officielle avant de créer un compte. Aucun mot de passe, aucune donnée bancaire et aucun test ne sont gérés par l'application.

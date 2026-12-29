@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AYINPANARC — Télétravail</title>
+<style>
+  :root { color-scheme: dark; --bg:#0b1020; --card:#141b33; --line:#26304f; --txt:#e8ecf8; --muted:#95a0c2; --acc:#6c8cff; --ok:#3ddc97; --warn:#ffb454; --bad:#ff6b6b; --violet:#c792ea; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.5 system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--txt); }
+  a { color:var(--acc); }
+  header { padding:18px 20px 10px; border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:20px; letter-spacing:.5px; }
+  h2 { margin:0 0 6px; font-size:18px; }
+  h3 { margin:0; font-size:16px; }
+  .sub { color:var(--muted); font-size:13px; }
+  .badge { display:inline-block; padding:2px 8px; border-radius:99px; font-size:12px; border:1px solid var(--line); white-space:nowrap; }
+  .ok { color:var(--ok); border-color:var(--ok); } .warn { color:var(--warn); border-color:var(--warn); } .bad { color:var(--bad); border-color:var(--bad); }
+  nav { display:flex; gap:8px; padding:12px 20px; flex-wrap:wrap; align-items:center; }
+  nav a { background:var(--card); color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 14px; text-decoration:none; }
+  nav a.on { border-color:var(--acc); background:#1c2750; color:#fff; }
+  nav a.back { margin-left:auto; }
+  main { max-width:980px; margin:0 auto; padding:0 16px 40px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; margin:10px 0; }
+  .rules ul { margin:8px 0 0 18px; padding:0; } .rules li { margin:5px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:10px; margin-top:10px; }
+  .platform { display:flex; flex-direction:column; gap:10px; }
+  .platform-top { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+  .platform-top .btn { flex:0 0 auto; }
+  .btn { display:inline-block; background:var(--acc); color:#061030; border:0; border-radius:8px; padding:8px 12px; font-weight:700; text-decoration:none; font-size:13px; }
+  .p1 { color:var(--ok); border-color:var(--ok); } .p2 { color:var(--acc); border-color:var(--acc); } .tr { color:var(--warn); border-color:var(--warn); } .cli { color:var(--violet); border-color:var(--violet); }
+  .muted { color:var(--muted); font-size:13px; }
+  .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+  input[type=text], select, textarea { width:100%; background:#0e1530; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; }
+  #q { flex:1 1 220px; width:auto; }
+  .chip { background:transparent; color:var(--txt); border:1px solid var(--line); border-radius:99px; padding:5px 12px; cursor:pointer; font:inherit; font-size:13px; }
+  .chip.on { border-color:var(--acc); background:#1c2750; color:#fff; }
+  .field { display:flex; flex-direction:column; gap:4px; }
+  .field label { color:var(--muted); font-size:12px; }
+  .status-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .status-pill { border:1px solid var(--line); border-radius:99px; padding:3px 9px; font-size:12px; color:var(--muted); }
+  .note { font-size:13px; color:var(--muted); }
+  .progress { height:8px; background:#0e1530; border:1px solid var(--line); border-radius:99px; overflow:hidden; margin:8px 0 6px; }
+  .progress span { display:block; height:100%; background:var(--acc); width:0; transition:width .2s ease; }
+  footer { color:var(--muted); text-align:center; font-size:12px; padding:14px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>AYINPANARC <span class="badge" id="ver">V0.3 — Télétravail</span></h1>
+  <div class="sub">14 plateformes réunies · dossier 100 % local · aucune promesse de revenu · aucun envoi de données</div>
+</header>
+<nav>
+  <a class="on" href="teletravail.html">Télétravail (14)</a>
+  <a href="suite.html">Suite (45) →</a>
+  <a class="back" href="index.html">← Accueil</a>
+</nav>
+<main>
+  <section class="card rules">
+    <h2>Règles avant de cliquer</h2>
+    <ul>
+      <li><b>Inscription gratuite.</b> Ne paie jamais pour postuler, passer un test ou acheter une priorité.</li>
+      <li><b>Éligibilité à vérifier</b> : pays de résidence, droit au travail et pièces demandées.</li>
+      <li><b>Places et revenus non garantis.</b> Un tarif affiché par une plateforme n'est pas une promesse de mission.</li>
+      <li><b>Profil honnête</b> : français natif, anglais élémentaire annoncé comme tel, objectif de 20 h par semaine, aucun diplôme ni expérience inventés.</li>
+      <li><b>Compte et tests par toi.</b> Twin prépare, ouvre et suit ; il ne crée aucun compte et ne répond pas aux tests à ta place.</li>
+    </ul>
+  </section>
+
+  <section class="card" id="summary">Chargement…</section>
+
+  <section class="card">
+    <h2>Plateformes</h2>
+    <div class="controls" id="filters">
+      <input type="text" id="q" placeholder="Rechercher une plateforme, une note, un statut…" autocomplete="off">
+      <button class="chip on" data-f="all" type="button">Toutes</button>
+      <button class="chip" data-f="p1" type="button">Priorité 1</button>
+      <button class="chip" data-f="p2" type="button">Priorité 2</button>
+      <button class="chip" data-f="transcription" type="button">Transcription</button>
+      <button class="chip" data-f="service" type="button">Service client</button>
+    </div>
+    <div id="list" class="grid"></div>
+  </section>
+
+  <noscript><div class="card bad">Active JavaScript pour afficher les 14 plateformes et suivre tes statuts locaux.</div></noscript>
+
+  <footer>MIT · AYINPANARC V0.3 · liens officiels transmis le 29/12/2026 · statuts dans ce navigateur uniquement</footer>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+const KEY = 'ayinpanarc_teletravail_v1';
+const STATUSES = ['À faire', 'Compte créé', 'Candidature envoyée', 'Test en cours', 'En attente', 'Refusé'];
+const CATS = { p1: ['Priorité 1', 'p1'], p2: ['Priorité 2', 'p2'], transcription: ['Transcription', 'tr'], service: ['Service client', 'cli'] };
+const PLATFORMS = [
+  { id:'lionbridge', name:'Lionbridge AI Opportunities', cat:'p1', url:'https://ai-opportunities.lionbridge.com', note:'Priorité 1 · French Audio France à retrouver dans « Available Projects ». Compte et tests par toi.' },
+  { id:'telus', name:'TELUS Digital AI Community', cat:'p1', url:'https://www.telusinternational.ai', note:'Priorité 1 · communauté IA. Le lien telusdigital.com transmis ouvre l’entreprise, pas AI Community.' },
+  { id:'welo', name:'Welo Data', cat:'p1', url:'https://app.welodata.ai', note:'Priorité 1 · accès par e-mail à l’inscription ou à la connexion. Vivier possible, pas un poste immédiat.' },
+  { id:'clickworker', name:'Clickworker', cat:'p1', url:'https://workplace.clickworker.com/en/users/new/', note:'Priorité 1 · page d’inscription directe. Micro-tâches selon les missions disponibles.' },
+  { id:'outlier', name:'Outlier', cat:'p2', url:'https://outlier.ai', note:'Priorité 2 · missions IA en français selon les offres et les pays éligibles.' },
+  { id:'mindrift', name:'Mindrift', cat:'p2', url:'https://mindrift.ai', note:'Priorité 2 · missions après test d’entrée selon le profil.' },
+  { id:'appen', name:'Appen / CrowdGen', cat:'p2', url:'https://crowdgen.com', note:'Priorité 2 · crowdgen.com redirige vers Appen Experts (appenexperts.com).' },
+  { id:'oneforma', name:'OneForma', cat:'p2', url:'https://www.oneforma.com', note:'Priorité 2 · « Log In » et « Sign Up » visibles sur la page d’accueil.' },
+  { id:'prolific', name:'Prolific', cat:'p2', url:'https://www.prolific.com', note:'Priorité 2 · études selon profil et disponibilité.' },
+  { id:'rws', name:'RWS TrainAI', cat:'p2', url:'https://www.rws.com', note:'Priorité 2 · vérifier les offres ouvertes et l’éligibilité pays.' },
+  { id:'gotranscript', name:'GoTranscript', cat:'transcription', url:'https://gotranscript.com', note:'Transcription · qualité de langue exigée, missions selon les files ouvertes.' },
+  { id:'transcribeme', name:'TranscribeMe', cat:'transcription', url:'https://www.transcribeme.com', note:'Transcription · test d’entrée possible.' },
+  { id:'rev', name:'Rev', cat:'transcription', url:'https://www.rev.com', note:'Transcription · disponibilité des pays à vérifier, liste d’attente possible.' },
+  { id:'tafio', name:'Tafio — service client', cat:'service', url:'https://www.tafio.app/offres/service-client/teletravail', note:'Service client à distance · la page d’offres peut être temporairement indisponible.' }
+];
+let filter = 'all';
+let state = {};
+try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { state = {}; }
+
+function item(id) { return state[id] || (state[id] = { status:'À faire', note:'' }); }
+function saveState() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+function statusClass(s) { return s === 'Refusé' ? 'bad' : (s === 'À faire' ? '' : 'ok'); }
+function renderSummary() {
+  const counts = Object.fromEntries(STATUSES.map((s) => [s, 0]));
+  for (const p of PLATFORMS) { const s = item(p.id).status; if (counts[s] != null) counts[s]++; }
+  const done = PLATFORMS.length - counts['À faire'];
+  const pct = Math.round(done * 100 / PLATFORMS.length);
+  $('#summary').innerHTML = '<h2>Mon dossier local</h2>' +
+    '<div class="muted">' + PLATFORMS.length + ' plateformes · ' + done + ' avec un statut autre que « À faire »</div>' +
+    '<div class="progress" aria-label="Progression locale"><span style="width:' + pct + '%"></span></div>' +
+    '<div class="status-row">' + STATUSES.map((s) => '<span class="badge ' + statusClass(s) + '">' + esc(s) + ' : ' + counts[s] + '</span>').join('') + '</div>';
+}
+function card(p) {
+  const st = item(p.id); const cat = CATS[p.cat];
+  return '<article class="card platform" data-cat="' + esc(p.cat) + '">' +
+    '<div class="platform-top"><div><h3>' + esc(p.name) + '</h3><div class="muted"><span class="badge ' + cat[1] + '">' + esc(cat[0]) + '</span></div></div>' +
+    '<a class="btn" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer">Ouvrir ↗</a></div>' +
+    '<div class="note">' + esc(p.note) + '</div>' +
+    '<div class="field"><label for="st-' + esc(p.id) + '">Statut</label><select id="st-' + esc(p.id) + '" data-st="' + esc(p.id) + '">' +
+      STATUSES.map((s) => '<option value="' + esc(s) + '"' + (st.status === s ? ' selected' : '') + '>' + esc(s) + '</option>').join('') +
+    '</select></div>' +
+    '<div class="field"><label for="nt-' + esc(p.id) + '">Note locale</label><input id="nt-' + esc(p.id) + '" type="text" data-nt="' + esc(p.id) + '" value="' + esc(st.note) + '" placeholder="Date, test, retour…" autocomplete="off"></div>' +
+  '</article>';
+}
+function renderList() {
+  const q = $('#q').value.trim().toLowerCase();
+  const rows = PLATFORMS.filter((p) => {
+    if (filter !== 'all' && p.cat !== filter) return false;
+    if (!q) return true;
+    return (p.name + ' ' + p.note + ' ' + p.cat + ' ' + item(p.id).status + ' ' + item(p.id).note).toLowerCase().includes(q);
+  });
+  $('#list').innerHTML = rows.length ? rows.map(card).join('') : '<div class="card muted">Aucun résultat.</div>';
+  $('#list').querySelectorAll('select[data-st]').forEach((el) => el.addEventListener('change', () => { item(el.dataset.st).status = el.value; saveState(); renderSummary(); }));
+  $('#list').querySelectorAll('input[data-nt]').forEach((el) => el.addEventListener('input', () => { item(el.dataset.nt).note = el.value; saveState(); }));
+}
+$('#q').addEventListener('input', renderList);
+document.querySelectorAll('#filters .chip').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.f; document.querySelectorAll('#filters .chip').forEach((x) => x.classList.toggle('on', x === b)); renderList(); }));
+renderSummary(); renderList();
+</script>
+</body>
+</html>

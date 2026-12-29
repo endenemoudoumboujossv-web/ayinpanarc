@@ -19,7 +19,8 @@ import { Social } from '../social/service.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FRONTEND = path.join(__dirname, '..', 'frontend', 'index.html');
 const SUITE_FRONTEND = path.join(__dirname, '..', 'frontend', 'suite.html');
-export const VERSION = '0.2.0';
+const TELETRAVAIL_FRONTEND = path.join(__dirname, '..', 'frontend', 'teletravail.html');
+export const VERSION = '0.3.0';
 
 // Etat honnete de chaque module : ce qui existe vraiment dans cette V1.
 export const MODULES = [
@@ -36,7 +37,8 @@ export const MODULES = [
   { id: 'world', name: 'AYIN WORLD', status: 'planifie', detail: 'Interface V1 en francais ; application 20 langues separee (index.html).' },
   { id: 'evolve', name: 'AYIN EVOLVE', status: 'partiel', detail: 'Statistiques descriptives du journal. Aucune modification automatique.' },
   { id: 'suite', name: 'AYIN SUITE', status: 'v1', detail: 'Catalogue des 45 applications et micro-SaaS du registre (etat au 27/12/2026). Liens externes : aucune fusion technique.' },
-  { id: 'social', name: 'AYIN SOCIAL', status: 'v1', detail: "Micro-reseau local : profils, publications, abonnements, mentions j'aime. SQLite, sans federation ni messages prives." }
+  { id: 'social', name: 'AYIN SOCIAL', status: 'v1', detail: "Micro-reseau local : profils, publications, abonnements, mentions j'aime. SQLite, sans federation ni messages prives." },
+  { id: 'teletravail', name: 'AYIN TELETRAVAIL', status: 'v1', detail: '14 plateformes et priorites, suivi local des statuts. Aucun compte cree, aucune donnee envoyee.' }
 ];
 
 class HttpError extends Error { constructor(status, code, message) { super(message); this.status = status; this.code = code; } }
@@ -86,6 +88,11 @@ export function createApp(options = {}) {
       }
       if (method === 'GET' && (p === '/suite' || p === '/suite.html')) {
         const html = fs.readFileSync(SUITE_FRONTEND, 'utf8');
+        res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(html), 'Cache-Control': 'no-store' });
+        return res.end(html);
+      }
+      if (method === 'GET' && (p === '/teletravail' || p === '/teletravail.html')) {
+        const html = fs.readFileSync(TELETRAVAIL_FRONTEND, 'utf8');
         res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Content-Length': Buffer.byteLength(html), 'Cache-Control': 'no-store' });
         return res.end(html);
       }

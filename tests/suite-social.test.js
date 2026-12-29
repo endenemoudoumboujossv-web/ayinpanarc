@@ -73,6 +73,12 @@ test('api v2 : suite, page et reseau social de bout en bout', async () => {
     const html = await r.text(); assert.match(html, /Réseau Ayin/); assert.match(html, /api\/v1\/suite/);
     r = await fetch(base + '/');
     assert.match(await r.text(), /href="\/suite"/);
+    r = await fetch(base + '/teletravail');
+    assert.equal(r.status, 200);
+    const tele = await r.text();
+    assert.match(tele, /14 plateformes réunies/);
+    assert.match(tele, /ai-opportunities\.lionbridge\.com/);
+    assert.match(tele, /initiative|Inscription gratuite/i);
 
     r = await post('/api/v1/social/profiles', { handle: 'david', displayName: 'David' });
     assert.equal(r.status, 201);
@@ -103,7 +109,7 @@ test('api v2 : suite, page et reseau social de bout en bout', async () => {
     r = await fetch(base + '/api/v1/social/profiles/personne');
     assert.equal(r.status, 404);
     r = await fetch(base + '/api/v1/info');
-    j = await r.json(); assert.equal(j.data.version, '0.2.0');
+    j = await r.json(); assert.equal(j.data.version, '0.3.0');
     assert.ok(j.data.modules.some((m) => m.id === 'social') && j.data.modules.some((m) => m.id === 'suite'));
   } finally {
     await new Promise((resolve) => app.server.close(resolve));

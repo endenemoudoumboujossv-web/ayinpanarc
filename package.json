@@ -1,7 +1,7 @@
 {
   "name": "ayinpanarc-core",
-  "version": "0.2.0",
-  "description": "AYINPANARC — noyau open source (MIT) V0.2 : cerveau, memoire, agents, securite, journal de preuves, catalogue Suite des applications et micro-reseau social local.",
+  "version": "0.3.0",
+  "description": "AYINPANARC — noyau open source (MIT) V0.3 : cerveau, memoire, agents, securite, journal de preuves, catalogue Suite, micro-reseau social local et pôle Télétravail.",
   "type": "module",
   "private": true,
   "license": "MIT",
